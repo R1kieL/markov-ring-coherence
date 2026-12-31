@@ -14,7 +14,7 @@ For $q=\omega/\gamma\ge1$, put $\kappa=\pi/N$. The pair is feasible precisely wh
 
 $$
 \sigma_{\min}(N,\gamma,\omega)
-=\frac{2\omega}{\sin(2\kappa)}\operatorname{artanh}(q\tan\kappa).
+=\frac{\omega}{\sin(2\kappa)}\log\left(\frac{1+q\tan\kappa}{1-q\tan\kappa}\right).
 $$
 
 Equality requires all forward rates to be equal and all reverse rates to be equal. Once the positive direction is chosen they are uniquely determined by $u+w=\gamma/(1-\cos(2\kappa))$ and $u-w=\omega/\sin(2\kappa)$. The finite-size manuscript proves a stronger result at given affinity $A>0$. With $X=A/(2N)$,
@@ -37,11 +37,11 @@ Oberreiter, Seifert and Barato derived the homogeneous cost in [Eq. (10) of thei
 
 ## When the frequency is low
 
-Write $p=\gamma/\omega$, the reciprocal of $q$ above. The infimum of $\sigma/\gamma$ over rings of arbitrary finite size stays positive for each fixed $p$. At large $p$ it becomes exponentially small,
+Write $p=\gamma/\omega$, the reciprocal of $q$ above. The infimum of $\sigma/\gamma$ over rings of arbitrary finite size stays positive for each fixed $p$. At large $p$ it becomes exponentially small.
 
-$
+$$
 D_\infty(p)\sim \pi^2p^2\exp(-\pi p).
-$
+$$
 
 To approach that equivalent, the number of states must grow faster than $p^2$. Adjusting the two outgoing rates at just **one slow site** in a homogeneous ring is sufficient. At $N$ proportional to $p^2$ the [finite-size multiplier](paper/figures/low-size.pdf) is strictly above one.
 

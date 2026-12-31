@@ -4,15 +4,15 @@ A molecular clock has a slowest nonstationary mode with decay rate 1 and angular
 
 <p align="center"><a href="reading/output/pdf/guide.pdf"><img src="reading/frontispiece.svg" width="495" alt="Eleven stations around a clock face. The eleven-state ring meets the budget by less than 0.018." /></a></p>
 
-**[Read the 11-page illustrated guide](https://github.com/R1kieL/markov-ring-coherence/blob/v0.1/reading/output/pdf/guide.pdf)** · [Download the budget calculator](https://github.com/R1kieL/markov-ring-coherence/releases/download/v0.1/experiment.html) · [Check the numbers](reading/reproduce.md)
+**[Run the clock calculator online](https://r1kiel.github.io/markov-ring-coherence/)** · [Download offline HTML](https://github.com/R1kieL/markov-ring-coherence/releases/download/v0.1/experiment.html) · [Check the numbers](reading/reproduce.md)
 
-[Download the complete project (ZIP)](https://github.com/R1kieL/markov-ring-coherence/releases/download/v0.1/markov-ring-coherence-v0.1.zip) · [Guide PDF](https://github.com/R1kieL/markov-ring-coherence/releases/download/v0.1/guide.pdf) · [Release v0.1](https://github.com/R1kieL/markov-ring-coherence/releases/tag/v0.1)
+[11-page illustrated guide](reading/output/pdf/guide.pdf) · [Guide PDF](https://github.com/R1kieL/markov-ring-coherence/releases/download/v0.1/guide.pdf) · [Full project ZIP](https://github.com/R1kieL/markov-ring-coherence/releases/download/v0.1/markov-ring-coherence-v0.1.zip) · [Release v0.1](https://github.com/R1kieL/markov-ring-coherence/releases/tag/v0.1)
 
 The angle alone allows seven states. Entropy production rules out seven through ten. The ten-state minimum is **5.2742** and the eleven-state minimum is **4.9827**. Repeating the same forward and reverse rates on every edge is optimal here.
 
 ## Tighten the budget
 
-Open the downloaded HTML file in a browser. Set the budget to 4.01. The smallest affordable ring grows to **97** states. At 4, no finite ring suffices. The experiment runs offline.
+[Set the budget to 4.01](https://r1kiel.github.io/markov-ring-coherence/#tight). The smallest affordable ring grows to **97** states. At 4, no finite ring suffices. The experiment runs offline.
 
 For an exact check of the original comparison, use Python 3.12 from this directory. Only the standard library is needed.
 
@@ -46,4 +46,4 @@ Three unsigned working papers developed with OpenAI Codex. Independent human pee
 
 Cite the manuscripts by title. The original papers, guide and figures use CC BY 4.0 with attribution to R1kieL. The code uses MIT. The bundled typefaces retain their [own terms](reading/BUILD.md#type).
 
-The [download checksums](https://github.com/R1kieL/markov-ring-coherence/releases/download/v0.1/SHA256SUMS) cover the release assets. The repository [manifest](SHA256SUMS) covers the files inside the complete ZIP. To rebuild the downloads from a clean checkout, run `python -I -S -B release.py`. The experiment in the project uses relative links. The single-file download links to the same documents at v0.1 on GitHub. Both run offline.
+The [download checksums](https://github.com/R1kieL/markov-ring-coherence/releases/download/v0.1/SHA256SUMS) cover the release assets. The [repository manifest](SHA256SUMS) covers the current checkout. The complete ZIP carries its own manifest. To reproduce those downloads, check out `v0.1` and run `python -I -S -B release.py`. The experiment in the project uses relative links. The single-file download links to the same documents at v0.1 on GitHub. Both run offline.
