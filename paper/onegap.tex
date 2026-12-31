@@ -1,0 +1,227 @@
+\newpage
+\section{An exact scalar problem at every frequency}\label{sec:scalar}
+We now determine the cost away from the asymptotic regime.
+For each half-affinity $a$ let the spectral coordinate have
+unit-current normalization $J=1$. For a height $h\ge0$ write
+$E_{N,h}$ for the inverse map from
+\[
+ \D_{N,h}=\{q:0<\RE q<N,\ \IM q>0\}
+       \setminus\{1+\ii s:0<s\le h\}
+ \quad\hbox{onto }\HH ,
+\]
+where $N=\infty$ omits the right boundary. Its normalization,
+suppressing the dependence on $a$, is
+\begin{equation}\label{eq:map}
+ E_{N,h}(\ii a/\pi)=0,\quad E_{N,h}'(\ii a/\pi)=\ii\pi,
+ \quad E_{N,h}(\infty)=\infty.
+\end{equation}
+The first two values use analytic reflection in the straight
+boundary. Uniqueness follows since two choices differ by an
+automorphism of $\HH$ fixing zero and infinity with derivative one.
+For finite $N$ we obtain the map from polynomials. The construction
+in Section~\ref{sec:lame} gives the infinite version.
+
+\begin{theorem}[Scalar envelope]\label{th:scalar}
+For finite feasible $N$ set
+$a_N=N\atanh(\tan(\pi/N)/p)$ and set $a_\infty=\pi/p$.
+For each $a\ge a_N$ there is precisely one $h\ge0$ such that
+\[
+ Z=E_{N,h}(2+\ii a/\pi),\qquad \RE Z=p\IM Z.
+\]
+Writing $\Omega_N(a,p)=\IM Z$, one has
+\begin{equation}\label{eq:min}
+ \boxed{\displaystyle
+ D_N(p)=\min_{a\ge a_N}\frac{2a}{p\,\Omega_N(a,p)}
+ \qquad (N\le\infty).}
+\end{equation}
+The value inside the minimum is itself sharp at that affinity.
+For $N=\infty$ and $a=a_\infty$ this last statement is about
+diffusions. No finite ring is feasible at that exact endpoint.
+\end{theorem}
+
+\paragraph{A uniform bound.}
+At fixed $p$ the possible $a$ are bounded below by $\pi/p$.
+This follows from the finite sector bound below.
+Once $a$ has such a lower bound, $\Omega_N$ is bounded above
+uniformly in $N$. Indeed, for $z=\omega(p+\ii)$ write
+$D(\theta)=\cos\theta+p\sin\theta$. Equations
+\eqref{eq:prod}--\eqref{eq:angles} imply
+\[
+ b_j\omega=\sin\theta_j/D(\theta_j),\qquad
+ \prod_j D(\theta_j)=1,\qquad
+ \log D(\theta_j)\le p\theta_j.
+\]
+Here $D(\theta_j)>0$. Hence $D(\theta_j)\ge e^{-2\pi p}$, and
+$\omega\tanh a\le2\pi e^{2\pi p}$ in the unit-current convention.
+In particular the objective grows without bound at infinite
+affinity. This estimate already implies strict positivity of the
+unrestricted infimum at each fixed $p$.
+
+\newpage
+\subsection{Existence and uniqueness on the first-gap path}
+For clarity we give the polynomial continuation argument used
+for entropy-passage questions in \cite{passage,yioraen}.
+Normalize $\Delta(0)=\cosh a$, $\Delta'(0)=-\sinh a$, and require
+positive real roots at every level in $[-1,1]$. First fix the
+degree to be $N$. All $N-1$ critical points are positive and simple,
+by interlacing the simple roots at level zero.
+The signed critical values $H_j$ are local coordinates.
+At fixed $a$ a tangent polynomial is $v^2 P(v)$ with $\deg P\le N-2$.
+Evaluation at the $N-1$ critical points with signs $(-1)^j$
+is an invertible linear map. As long as every $H_j\ge1$ the
+required crossings persist.
+
+Begin with all $H_j=1$. The inverse strip map has no slits, hence is
+\[
+ E_{N,0}(q)=\frac{N}{\sinh(a/N)}
+       \left[\cosh(a/N)-\cos(\pi q/N)\right].
+\]
+The normalization and the real and imaginary parts of the cosine
+verify this description directly. Its discriminant is the
+corresponding Chebyshev polynomial. Now vary $H_1=\cosh(\pi h)$
+and keep $H_j=1$ for $j>1$. The local inverse continues over every
+bounded height interval. Indeed, \eqref{eq:prod} puts the
+coefficients in a compact set allowing degree loss. With bounded
+heights, $\Delta$ is bounded on $[0,c_{N-1}]$. Interpolation at
+$N+1$ equidistant points after rescaling to $[0,1]$ bounds
+$c_{N-1}\sinh a$. The factorization of $\Delta'$ with its fixed
+nonzero constant term now prevents degree loss. The limit still has
+the crossings by continuity, so the local inverse continues at any
+finite endpoint. Reversing to the closed polynomial proves uniqueness.
+
+\paragraph{Why the angle moves strictly.}
+The following argument applies to both finite and infinite maps.
+For $h_2>h_1$ let $F=E_{N,h_1}\circ E_{N,h_2}^{-1}$.
+It maps $\HH$ to a proper subset of $\HH$, fixes zero with
+derivative one, and extends across $(-\infty,0]$ with real values
+by reflection at the common left boundary. Its Herglotz
+representation \cite[App.~B, Thm.~B.2]{teschl} is therefore
+\begin{equation}\label{eq:pick}
+ \frac{F(v)}{v}=d+\int_{(0,\infty)}
+             \frac{\mu(\dd x)}{x(x-v)},\quad d\ge0 .
+\end{equation}
+Indeed the measure is supported away from the nonpositive axis,
+and subtraction at zero gives this form.
+The measure is nonzero, since otherwise $F$ is the identity.
+Thus $\arg F(v)>\arg v$ in $\HH$, proving strict increase of
+$\RE Z/\IM Z$ with the height.
+
+\newpage
+\paragraph{Feasible angles.}
+In finite degree the ratio starts at
+$p_0=\tan(\pi/N)\coth(a/N)$ and goes to infinity.
+For the latter statement, suppose it stayed bounded as $h\to\infty$.
+The uniform phase bound would keep $Z$ bounded. But the segment
+from zero to $Z$ maps to a path from the left wall to abscissa
+two, so it must pass over the slit. On a bounded segment
+$\IM k$ is bounded by $\pi^{-1}\log(2|\Delta|+1)$,
+uniformly by \eqref{eq:prod}. This contradiction proves the claim.
+
+Conversely, any admissible polynomial with a leading pair can be
+replaced at fixed $a,p$ by a first-gap maximizer, by the gap
+selection result of \cite{ring}. It follows that $p\ge p_0$
+for every such polynomial and that the first-gap value is optimal.
+The inverse construction below ensures that this optimization
+is physical. Scaling the unit-current pair to the prescribed
+$\gamma$ multiplies its current by $\gamma/(p\Omega_N)$, proving
+\eqref{eq:min} at each finite affinity.
+Continuity follows from the height coordinates and strict angle
+monotonicity. Together with the uniform bound this gives a finite
+minimum. At the same $p,a$, increasing $N$ strictly improves it
+by the degree-raising variation in \cite{ring}. The old minimizing
+affinity is still admissible, so $D_{N+1}(p)<D_N(p)$ whenever
+$D_N(p)<\infty$.
+
+\paragraph{A closed example below unit frequency ratio.}
+For $N=3$ and $p>\sqrt3$ the unit-current cubic is
+\[
+ \Delta(v)-\cosh a
+ =-\sinh a\,\frac{v[(v-p\Omega)^2+\Omega^2]}{(1+p^2)\Omega^2}.
+\]
+At the optimum its second critical point $\Omega y$ with
+$y=(2p+\sqrt{p^2-3})/3$ has value one. Thus
+$\Omega=(1+p^2)\tanh(a/2)/[y((y-p)^2+1)]$.
+The cost is proportional to $a\coth(a/2)$, strictly increasing.
+The minimum therefore occurs at the homogeneous endpoint for
+every feasible three-state pair.
+
+\subsection{Recovering a positive ring}
+We give a short inverse argument to specify the physical status
+of this reduction. This is the periodic Jacobi construction used
+in \cite{passage,yioraen}, related to \cite{kk}. Choose $d>0$
+so $2d\Delta$ has leading coefficient $(-1)^N$ and set
+\[
+ P(v)=\prod_{j=1}^{N-1}(c_j-v),\quad
+ q_j=\frac{d}{|P'(c_j)|}\left(H_j+\sqrt{H_j^2-1}\right),
+ \quad g_N^2=\sum q_j,\qquad \lambda_j=q_j/g_N^2 .
+\]
+Represent multiplication by $v$ on the $N-1$ points $c_j$
+of masses $\lambda_j$ in their orthonormal polynomial basis
+with alternating signs of leading coefficients.
+The matrix $B$ is tridiagonal, with off-diagonal entries $-g_i<0$.
+Put $g_{N-1}=d/(g_N\prod_{i=1}^{N-2}g_i)$.
+For the masses $\tilde\lambda_j$ at the opposite end of the path,
+cofactor expansion of $(B-vI)^{-1}_{1,N-1}$ and comparison of
+absolute residues give
+\[
+ \sqrt{\lambda_j\tilde\lambda_j}=
+     \frac{\prod_{i=1}^{N-2}g_i}{|P'(c_j)|},\qquad
+ g_N^2\lambda_j+g_{N-1}^2\tilde\lambda_j
+      =\frac{2dH_j}{|P'(c_j)|}.
+\]
+
+\newpage
+Write $m_1,m_2$ for the two diagonal endpoint entries of
+$(B-vI)^{-1}$. The last identity matches all residues in
+\[
+ \frac{2d\Delta(v)}{P(v)}
+   =b_N-v-g_N^2m_1(v)-g_{N-1}^2m_2(v),
+\]
+where $b_N$ matches the constant term at infinity.
+Attach a final site with diagonal $b_N$ to the right endpoint by
+$-g_{N-1}$ and to the left endpoint by $-g_N e^{\pm a}$ in the
+two directions. For this matrix $H$ the Schur complement gives
+$\det(H-vI)=2d(\Delta(v)-\cosh a)$, including the cross term
+from the two endpoint links. It has a zero eigenvalue and no
+negative real eigenvalue by \eqref{eq:prod}.
+Applying Perron--Frobenius to a large positive diagonal shift
+of $-H$ gives a positive null vector $f$.
+Then $-\operatorname{diag}(f)^{-1}H\operatorname{diag}(f)$ is a
+row generator of a ring. The two directional products are
+$d e^{\pm a}$, and \eqref{eq:disc} gives $J=1$.
+
+\subsection{What is left to compute in finite degree?}
+For algebraic $p$ the scalar problem even gives a finite root
+isolation procedure, although polynomial elimination can be
+expensive for large $N$. Put $s=e^{-a}\in(0,e^{-a_N}]$.
+The latter endpoint is algebraic by the expression for $a_N$.
+The graph of $\Omega_N(s)$ is semialgebraic. Indeed the value
+and slope at zero are rational in $s$. The ordered critical
+points, closed heights except the first, and an upper root of
+ratio $p$ and least positive real part are polynomial equalities
+and inequalities with quantified real variables.
+The real projection theorem gives the assertion.
+Moreover the graph is analytic in the interior. For fixed $a$
+the angle has strictly positive derivative with respect to $H_1$
+by the first-gap variation in \cite{ring}, so the implicit function
+theorem applies to the height coordinates. If $\Omega_N$ is
+constant the minimum is the homogeneous endpoint. Otherwise the
+zeros of its derivative are isolated and semialgebraic, hence finite.
+
+On intervals where $\Omega_N'\ne0$, with primes now in $s$,
+the stationary equation for $-\log(s)/\Omega_N(s)$ reads
+\[
+ \log s=\frac{\Omega_N(s)}{s\Omega_N'(s)} .
+\]
+The derivative of the difference is algebraic and has finitely
+many zeros unless identically zero on an interval. The latter
+is impossible since a logarithm is not algebraic, for example
+by continuation around zero. At an algebraic interior splitting
+point with finite right side, equality is impossible by the
+Hermite--Lindemann theorem. At zeros of $\Omega_N'$ the objective
+has nonzero derivative. Divergence at $s=0$ lets one truncate at
+a rational lower endpoint using the phase bound.
+Thus one can isolate the stationary points on the compact interval
+by algebraic sign tests and logarithm bounds. Taking the minimum
+of enclosures gives arbitrary precision without having to decide
+an exact tie between two transcendental values.

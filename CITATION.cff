@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: software
+title: "The cost of a clock (verification and illustration software)"
+message: >-
+  This record identifies the software maintained by R1kieL.
+  Use CITATION.bib for title-first references to the unsigned manuscripts.
+authors:
+  - name: R1kieL
+    website: "https://github.com/R1kieL"
+version: "0.1"
+date-released: "2027-01-01"
+repository-code: "https://github.com/R1kieL/markov-ring-coherence"
+url: "https://github.com/R1kieL/markov-ring-coherence/tree/v0.1"
+license: MIT
+keywords:
+  - "stochastic thermodynamics"
+  - "markov chains"
+  - "entropy production"
+  - "nonequilibrium physics"
+  - "stochastic processes"
+  - "spectral theory"
+abstract: >-
+  What does a stochastic clock cost? Sharp dissipation bounds for Markov rings, a state-count calculator and the weak-oscillation limit.
+  OpenAI Codex contributed to the analysis, software and tests.

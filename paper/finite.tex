@@ -1,0 +1,1288 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=21mm,bottom=23mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The least dissipative Markov ring at a fixed number of states},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily The cost of a finite ring}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\pv}{\operatorname{p.v.}}
+\newcommand{\RE}{\operatorname{Re}}
+\newcommand{\IM}{\operatorname{Im}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Pol}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hub}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\captiontext}[2]{\par\smallskip\noindent\parbox{\linewidth}{\small\textbf{Figure #1.} #2}\par}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.10}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The least dissipative Markov ring\\[3pt]
+at a fixed number of states\par}
+\vspace{7pt}
+{\small\sffamily Supplementary working manuscript \enspace$\cdot$\enspace December 2026}
+\end{center}
+\begin{abstract}
+A biochemical clock may have only a few available states. If its
+slowest nonstationary mode oscillates, can varying the rates around
+a cycle save energy? For an $N$-state bidirectional Markov ring
+with leading pair $-\gamma\pm\ii\omega$ and $\omega\ge\gamma>0$,
+we prove that the unique least dissipative rates are homogeneous
+in each direction, up to reversal. This establishes optimality
+of the finite-size cost curve computed by Oberreiter, Seifert
+and Barato for the uniform ring. We also give a stronger bound
+at fixed affinity and a local instability threshold below unit
+frequency-to-decay ratio. The proof reduces the optimization to
+a single gap. The finite period creates infinitely many images
+of that gap. Their combined kernel is a positive mixture of
+Gaussians, which preserves a class of weighted disk projections.
+\end{abstract}
+
+\section{The minimum at fixed size}
+Consider a continuous-time Markov chain on $N\ge3$ states, with
+positive rates $u_j,w_j$ on each edge $j\leftrightarrow j+1$,
+respectively forward and backward. There are no other states or
+edges. A leading pair has the largest real part among all nonzero
+generator eigenvalues. We measure entropy in units of Boltzmann's
+constant.
+
+\begin{theorem}[Minimum dissipation]\label{th:cost}
+Let $\omega\ge\gamma>0$ and $\kappa=\pi/N$. The pair
+$-\gamma\pm\ii\omega$ is realizable as the leading pair exactly
+when $(\omega/\gamma)\tan\kappa<1$. Whenever it is realizable, the
+stationary entropy production rate satisfies
+\begin{equation}\label{eq:cost}
+ \boxed{\displaystyle
+ \sigma\ \ge\ \frac{2\omega}{\sin(2\kappa)}
+ \atanh\!\left(\frac{\omega}{\gamma}\tan\kappa\right).}
+\end{equation}
+After orienting the ring in the direction of positive current,
+equality holds only at $u_j=u$, $w_j=w$ with
+\begin{equation}\label{eq:hom}
+ u+w=\frac{\gamma}{1-\cos(2\kappa)},\qquad
+ u-w=\frac{\omega}{\sin(2\kappa)} .
+\end{equation}
+These rates attain equality.
+\end{theorem}
+
+In particular, a leading pair with $\gamma=1$ and $\omega=2$
+requires at least eleven states if $\sigma\le5$. Eleven states
+suffice. The eigenvalue ratio alone would require only seven.
+
+\newpage
+\subsection*{The stronger affinity bound}
+Write $J$ for the stationary current across one edge,
+$A=\log\prod_j(u_j/w_j)$ for the affinity, and
+$\sigma=AJ$. Assume $A>0$, since detailed balance gives real
+eigenvalues. Set
+\[
+ m=\frac{A}{2\pi},\quad X=\kappa m=\frac{A}{2N},\quad
+ c=\cos\kappa,\quad s=\sin\kappa,\quad p=\frac{\gamma}{\omega}.
+\]
+\begin{theorem}[Finite-size and affinity bound]\label{th:affinity}
+For every ring with a leading pair and $0<p\le1$,
+\begin{equation}\label{eq:strength}
+ \frac{\omega^2}{\gamma\sigma}\ \le\ c^2\frac{\tanh X}{X}.
+\end{equation}
+Equality holds precisely for homogeneous rates in each direction.
+\end{theorem}
+
+The sector bound $p\ge \tan\kappa\,\coth X$ is known
+\cite{ohga,winding}. We recover it for the optimizing polynomials
+below. It gives $N\ge5$ and
+$X\ge X_0=\atanh(\tan\kappa/p)$. Since $\tanh X/X$ is strictly
+decreasing for $X>0$, Theorem~\ref{th:affinity} gives
+\[
+ \sigma\ge\frac{\omega}{p}\frac{X_0}{c^2\tanh X_0}
+          =\frac{\omega X_0}{sc}.
+\]
+Conversely~\eqref{eq:hom} gives the prescribed leading pair by the
+first Fourier harmonics and has affinity $2N X_0$. This proves
+Theorem~\ref{th:cost} subject to Theorem~\ref{th:affinity}.
+
+\smallskip
+\noindent\includegraphics[width=\linewidth]{figures/finite-cost.pdf}
+\captiontext{1}{Cost at a prescribed pair. The example on page 1
+uses $\omega/\gamma=2$. At ten and eleven states the minimal
+rates of entropy production are respectively about $5.2742$ and
+$4.9827$. Each curve approaches the large-ring bound from above.}
+
+\paragraph{Relation to earlier work.}
+Equation~\eqref{eq:cost} multiplied by $2\pi/\omega$ is exactly the
+homogeneous expression in~\cite[Eq.~(10)]{obs}. That work reported
+numerical optimization at finite sizes. The result here proves
+optimality and rigidity over arbitrary positive rate profiles in the
+stated regime. It concerns the ring version of the problem.
+The general network conjecture admits counterexamples
+\cite{jason,shiraishi}.
+
+\newpage
+\section{Which spectral gap can help?}\label{sec:gaps}
+We rederive the reduction of the companion manuscript~\cite{main}
+for a finite period. The motion of individual critical values
+and the degree-raising direction also occur in the passage-time
+problem~\cite{passage} and~\cite[pp.~7--9]{yioraen}. Here we
+constrain the angle of a complex eigenvalue. The Jacobi comb
+representation is classical~\cite{comb}.
+
+\paragraph{The discriminant.}
+Rescale time so that $J=1$. The rescaled cost is $2\pi m$.
+Use $z=\gamma+\ii\omega$ for a root of the negative generator.
+In the backward generator $L$ multiply the two off-diagonal
+entries of one edge by $e^\xi,e^{-\xi}$ to form $L_\xi$.
+Write $U=\prod u_j$ and $V=\prod w_j$. In the determinant only
+the full cycles retain any exponential factor. Hence
+\begin{equation}\label{eq:delta}
+ \det(-L_\xi-zI)=2\sqrt{UV}\,[\Delta(z)-\cosh(\pi m+\xi)].
+\end{equation}
+The root through zero has derivative $-J=-1$ by first-order
+perturbation with the stationary distribution. Thus
+$\Delta(0)=\cosh(\pi m)$ and $\Delta'(0)=-\sinh(\pi m)$.
+At $\xi=-\pi m+\ii\phi$ a diagonal similarity makes $-L_\xi$
+Hermitian with quadratic form
+$\sum_j|\sqrt{u_j}f_j-e^{\ii\phi/N}\sqrt{w_j}f_{j+1}|^2$.
+It is positive definite because $U\ne V$.
+
+Enlarge to real polynomials of degree $d\le N$ with the same
+normalizations and all roots real and positive at each level in
+$[-1,1]$. At level zero,
+\begin{equation}\label{eq:roots}
+ \Delta(z)=\cosh(\pi m)\prod_{j=1}^N(1-b_j z),\quad
+ b_j\ge0,\qquad \sum b_j=\tanh(\pi m).
+\end{equation}
+This is a compact class, allowing vanishing $b_j$ for degree loss.
+Indeed the real-root conditions are closed, and nonpositive roots
+are excluded by~\eqref{eq:roots}. All crossings at interior levels
+are simple, or some real roots would be lost on a neighboring level.
+Thus $\Delta'$ has simple positive roots $c_1<\cdots<c_{d-1}$,
+with $H_j=(-1)^j\Delta(c_j)\ge1$. A gap is open if $H_j>1$.
+
+\paragraph{Locating the first root.}
+Take $k=\ii\log B/\pi$, $B+B^{-1}=2\Delta$, $|B|>1$, with
+$k(0)=\ii m$. In the upper half-plane $\HH$, the logarithm
+exists since $\Delta$ avoids $[-1,1]$. The roots $x_j(\phi)$
+at level $\cos\phi$ give
+\[
+ k'(z)=\frac{\ii}{\pi^2}\int_0^\pi
+      \sum_{j=1}^d\frac{\dd\phi}{z-x_j(\phi)},\qquad \RE k'>0 .
+\]
+This follows by logarithmic differentiation and integration of
+$(\Delta-\cos\phi)^{-1}$, first to the left of the spectrum.
+In particular the normalization on the left fixes the real part
+as
+\[
+ \RE k(z)=\frac1{\pi^2}\int_0^\pi
+ \sum_{j=1}^d [\pi-\arg(z-x_j(\phi))]\,\dd\phi .
+\]
+
+\newpage
+Along each horizontal line $\RE k$ increases from $0$ to $d$.
+At fixed $\RE k$ the derivative of $\IM k$ with respect to $\IM z$
+is $|k'|^2/\RE k'>0$. The real boundary alternates between bands
+and vertical slits, with a slit at $j$ reaching height
+$\arcosh(H_j)/\pi$. Indeed the two halves of each open gap are
+traced in order of increasing and decreasing height, respectively.
+For $x$ inside an open gap, the Cauchy--Riemann equations give
+\[
+ \RE k(x+\ii y)=j-y\,\partial_x\IM k(x)+O(y^2).
+\]
+Thus the two halves face the left and right banks of the slit.
+For small $y>0$, the unique solution of $\RE k(x+\ii y)=j$
+is bracketed by any two gap points on opposite sides of $c_j$.
+Its limiting height is therefore that of the tip. The upper
+limit is infinite at every fixed abscissa, by polynomial growth.
+This gives the conformal
+map onto $0<\RE q<d$, $\IM q>0$, minus those slits.
+
+The roots at level $\cosh(\pi m)$ lie over $q=2l+\ii m$,
+including real boundary values. Along this horizontal line the
+real part of the inverse $E=k^{-1}$ increases strictly between
+slits and jumps upwards across a slit. If $2+\ii m$ is on the
+second slit or at its tip, one finds two earlier real roots or
+a double real root there. In that case no nonreal pair leads.
+The right wall supplies a final real root for even $d$.
+Thus a leading pair exists precisely when $2+\ii m$ is in the
+open slit domain, and its upper root $E(2+\ii m)$ is simple.
+
+\begin{lemma}[Selection at a fixed angle]\label{lem:select}
+At fixed $m,p>0$, if the enlarged class has a first upper root
+of aspect ratio $p$, the maximum of $\omega/p$ exists.
+Each maximizer has degree $N$ with only the first gap possibly open.
+\end{lemma}
+\begin{proof}
+For the root $z=\omega(p+\ii)$ write
+$\theta_j=-\arg(1-b_j z)$ and $D(\theta)=\cos\theta+p\sin\theta$.
+Then
+\begin{equation}\label{eq:phase}
+ \sum\theta_j=2\pi,\quad \prod D(\theta_j)=1,\quad
+ b_j\omega=\frac{\sin\theta_j}{D(\theta_j)},\quad
+ 0\le\theta_j<\frac\pi2+\arctan p .
+\end{equation}
+Use the continued logarithm of
+$\Delta=B(1+B^{-2})/2$. At the root the second factor has
+zero argument. Since $N$ is fixed and $D\le\sqrt{1+p^2}$,
+each $D(\theta_j)$ is bounded below. Thus $\omega$ is bounded.
+The root stays away from zero by the nonzero slope there and
+the uniform coefficient bounds. The phase sum survives degree
+loss, proving existence.
+
+At $r=1/c_j$ vary the polynomial by
+$V_r(v)=v^2\Delta'(v)/(1-rv)$. The pole cancels.
+Since $V_r(c_j)=-c_j^3\Delta''(c_j)$, this raises $H_j$ to
+first order. The variation vanishes at every other old critical
+point. Also use $V_0(v)=v^2\Delta'(v)$.
+Under either variation $\dot z=-z^2/(1-rz)$, so for
+$D_r=|1-rz|^2$,
+\[
+ D_r\dot p=|z|^2/\omega,\qquad
+ D_r\,\frac{\dd}{\dd\epsilon}\log(\omega/p)
+      = r|z|^2-3\gamma-\omega^2/\gamma.
+\]
+
+
+
+\newpage
+If gap $j>1$ is open, put $r_*=1/c_1$ and perturb by
+$\epsilon(\lambda V_{r_*}-D_r V_r)$, $r=1/c_j$.
+The first identity allows a smooth $\lambda$ through $D_{r_*}$
+that keeps $p$ fixed. Apply the implicit function theorem to
+the change in $p$ divided by $\epsilon$, removing the singularity
+at zero. For small positive $\epsilon$ the old critical
+abscissae still have alternating values of magnitude at least
+one. The unselected values are unchanged exactly. This suffices
+for all interior-level crossings by the intermediate value theorem,
+and for both endpoints by closure. The logarithmic gain has
+derivative $(r_*-r)|z|^2>0$. If $d<N$, instead use $r=0$.
+The new leading term $-\epsilon v^2\Delta'(v)$ forces an extra
+crossing of every level beyond a fixed point past the old bands
+with $(-1)^d\Delta>1$. The same strict improvement applies.
+The root remains on the first branch by the continuous phase sum.
+\end{proof}
+
+\section{The finite period and its images}\label{sec:period}
+For the rest of the proof take a maximizing polynomial from
+Lemma~\ref{lem:select}. Its inverse $E$ maps the half-strip of
+width $N$ with just one possible slit, at $1$ up to height $h$,
+onto $\HH$. Its normalization is
+\begin{equation}\label{eq:E}
+ E(\ii m)=0,\qquad E'(\ii m)=\ii\pi,\qquad E(2+\ii m)=z .
+\end{equation}
+The derivative follows by differentiating
+$\Delta(E(q))=\cos(\pi q)$ at $\ii m$. It expresses the choice
+$J=1$.
+
+\begin{lemma}[Periodic representation]\label{lem:cauchy}
+There are $\alpha>0$, $b\in\R$ and a nonnegative even density
+$\rho$ supported on $[-h,h]$, strictly decreasing on $(0,h)$
+when $h>0$, with
+\begin{align}
+ E(q)/\alpha={}& b-\cos(\kappa q) \notag\\[-2pt]
+ &+\int_{-h}^h \rho(v)\left[
+ \frac\kappa2\cot\frac{\kappa(q-1-\ii v)}2
+ -\frac\kappa2\cot\frac{\kappa(q+1-\ii v)}2\right]\dd v .
+ \label{eq:period}
+\end{align}
+When $h=0$ the integral vanishes.
+\end{lemma}
+
+\begin{proof}
+Schwarz reflection in the real and both vertical boundaries
+extends $E$ to an even $2N$-periodic function off the vertical
+segments centered at $2Nj\pm1$ for $j\in\mathbb Z$.
+The two sides of a slit have real boundary values. The inverse is
+quadratic at each slit foot and has square-root behavior at a tip
+by the respective simple band edge and simple critical point.
+
+\newpage
+Near the upper end of the strip, put $\xi=e^{\ii\kappa q}$.
+The equation for $E$ is
+$2\Delta(E)=\xi^{-N}+\xi^N$. The leading coefficient of
+$\Delta$ has sign $(-1)^N$, and $E(\ii t)$ tends to negative
+infinity as $t\to\infty$. Hence
+$E=-\alpha/(2\xi)+\alpha b+O(\xi)$ with $\alpha>0$ and $b$ real,
+by solving for $\xi E$ near a simple root at $\xi=0$.
+The lower end follows by reflection.
+
+Define $2\pi\alpha\rho(v)$ as the right bank value minus the
+left bank value at $1+\ii v$. For $0<v<h$ these are the two
+solutions in the first gap of $\Delta=-\cosh(\pi v)$, in descending
+order. As $v$ increases they move inward, proving the sign and
+monotonicity. The jump at the reflected slit has the opposite sign.
+The two cotangents in~\eqref{eq:period} have unit residues.
+Their integral has exactly these jumps after division by $\alpha$,
+since $\RE(1/(\epsilon+\ii t))$ tends to $\pm\pi\delta_0$
+as $\epsilon\to0^\pm$. The density is real analytic inside
+the slit and vanishes as a square root at each end. Subtraction
+therefore leaves matching continuous values along the open banks
+and bounded singularities at the tips. By continuation across the
+banks and removability at the tips, the remainder is entire.
+It is periodic and tends to zero at both imaginary ends, so
+Liouville's theorem gives the formula.
+\end{proof}
+
+\noindent\includegraphics[width=\linewidth]{figures/finite-images.pdf}
+\captiontext{2}{How the period enters. The right wall at $N$
+creates further copies of both slit banks. Their signs alternate
+along the horizontal axis. Section~\ref{sec:images} groups the
+copies into a positive smoothing kernel.}
+
+\paragraph{Spectral coordinates and time scale.}
+For $w=m-v$, let $C_w=\cosh(\kappa w)$ and $S_w=\sinh(\kappa w)$.
+For $j=1,3$ set
+\[
+ P_j(w)=\frac{\kappa\sin(j\kappa)}{2(C_w-\cos(j\kappa))},
+ \qquad Q_j(w)=\frac{\kappa S_w}{2(C_w-\cos(j\kappa))}.
+\]
+Use brackets for integration against $\rho(v)\,\dd v$, with
+each kernel evaluated at $w=m-v$. Put
+$\Gamma=\gamma/\alpha$, $\Omega=\omega/\alpha$,
+$\Sigma=2\pi m/\alpha$. Evaluate~\eqref{eq:period} at the
+two points in~\eqref{eq:E} and take the derivative at $\ii m$.
+The result is
+\begin{align}
+ \Gamma&=2s^2\cosh X+\langle 3P_1-P_3\rangle,\notag\\
+ \Omega&=2sc\sinh X-\langle Q_1-Q_3\rangle,\label{eq:shifts}\\
+ \Sigma&=2X\sinh X+4m\langle P_1'\rangle.\notag
+\end{align}
+
+\newpage
+\section{A kernel for the cost difference}\label{sec:costkernel}
+The derivative in~\eqref{eq:shifts} is with respect to $w$.
+In particular, the last line follows from
+$E(\ii t)/\alpha=b-\cosh(\kappa t)-2\int P_1(t-v)\rho(v)\,\dd v$
+and the derivative $-\pi/\alpha$ at $t=m$.
+
+Write
+\[
+ K_\kappa(w)=\frac{2\kappa s^3}
+ {(C_w-c)(C_w-\cos(3\kappa))}.
+\]
+The identities $3P_1-P_3=K_\kappa(C_w+2c)$ and
+$Q_1-Q_3=K_\kappa S_w c/s$ follow by subtraction.
+For every odd continuous $f$ positive on $(0,\infty)$ one has
+$\langle f\rangle\ge0$, by pairing $w$ and $-w$ and using
+$\rho(m-w)\ge\rho(m+w)$ for $w>0$. This shows
+$p=\Gamma/\Omega\ge p_0=(s/c)\coth X$, strictly if $h>0$.
+In particular $N\ge5$ and $m>1$ when $p\le1$.
+
+\begin{proposition}[Exact cost difference]\label{prop:cost}
+For $B_0=c^2\tanh X/X$,
+\begin{equation}\label{eq:key}
+ \frac{sc}{X}\big(p\Sigma-\Omega/B_0\big)
+ =\left\langle K_\kappa(w)\left[
+ C_w+2c+\coth X\, S_w-\frac{4s c^2 p\, S_w}{C_w-c}
+ \right]\right\rangle .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Substitute~\eqref{eq:shifts}. The homogeneous terms give
+$2sc\sinh X(p-p_0)=\langle 3P_1-P_3+p(Q_1-Q_3)\rangle$
+since $\Gamma=p\Omega$. The remaining terms add
+$p_0\langle Q_1-Q_3\rangle+(4scp/\kappa)\langle P_1'\rangle$.
+Use $\cos(3\kappa)=c-4cs^2$ and
+$P_1'=-\kappa^2s S_w/[2(C_w-c)^2]$.
+\end{proof}
+
+The desired sign is nonnegative, and must be strict for $h>0$.
+The last summand in the bracket gives its worst integrated value
+at $p=1$, by the odd-kernel observation.
+For $0<p\le3/4$ we already have strict positivity when $h>0$,
+since $S_w/(C_w-c)\le1/s$,
+$1+2c-3c^2>0$ and $\langle K_\kappa S_w\rangle\ge0$.
+For the remaining case we first bound $m$ and the slit height.
+
+\paragraph{Why a pointwise estimate can fail.}
+At $p=1$ consider the bracket in~\eqref{eq:key} with $m>1$
+fixed and $\kappa\downarrow0$. Its value at $w=0$ tends to three.
+At $w=1$ its limit is $1/m-1<0$. Consequently even in a
+bounded range of $m$ we need information about the shape
+of $\rho$. The useful constraint will come from all reflected
+copies of the slit.
+
+\newpage
+\section{Cutoffs from the first oscillatory branch}\label{sec:phase}
+\subsection*{Small periods}
+For $N=5,6,7$ first set $p=1$ on the right
+of~\eqref{eq:key}. Then lower $\coth X$ to one by the same
+odd-kernel argument. For $w\le0$ the bracket is at least
+$e^{\kappa w}+2c>0$. For $w\ge0$ put $u=e^{\kappa w}-1$.
+Multiplying by $2(1+u)(C_w-c)$ gives
+\[
+ u^3+(3-4sc^2)u^2+(4s^2-8sc^2)u+2(1-c)(1+2c).
+\]
+This is positive on $[0,\infty)$ for these three periods.
+For example, on each interval $[l,r]=[j/4,(j+1)/4]$,
+$j=0,1,2,3$, substitute $u=(l+r t)/(1+t)$ and clear
+$(1+t)^3$. For the last interval use $u=1+t$.
+Every coefficient exceeds $0.04$ in the fifteen polynomials,
+as checked by \texttt{finite\_check.py}.
+
+\subsection*{The large-affinity cutoff}
+Assume $N\ge8$ and $3/4\le p\le1$. In~\eqref{eq:phase} put
+\[
+ x(\theta)=\frac{\sin\theta}{D(\theta)},\qquad
+ g(\theta)=p\theta-\log D(\theta).
+\]
+Then $\sum g(\theta_j)=2\pi p$ and $g'=(1+p^2)x$, $x'=1/D^2$.
+
+\begin{lemma}[One large angle]\label{lem:phase}
+There is a unique angle $\theta_+>2\pi/N$ in the allowed interval
+with
+\[
+ D(\theta_+)D(\theta_-)^{N-1}=1,\qquad
+ \theta_-=\frac{2\pi-\theta_+}{N-1}.
+\]
+It gives the bound
+\begin{equation}\label{eq:phasebound}
+ \omega\tanh(\pi m)=\sum x(\theta_j)
+   \le x(\theta_+)+(N-1)x(\theta_-).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the equal angle, $D(2\pi/N)>1$ since $p>\tan(\pi/N)$.
+By strict convexity of $g$, the function
+$g(t)+(N-1)g((2\pi-t)/(N-1))$ increases strictly for
+$t>2\pi/N$, starting below $2\pi p$ and tending to infinity.
+This gives the unique root. Applying Jensen to the remaining
+angles at a largest angle shows that all $\theta_j\le\theta_+$.
+\newpage
+Interpolate $x$ by a function $A+B\theta+Cg(\theta)$, tangent
+at $\theta_-$ and equal at $\theta_+$. This is possible since
+$g$ is strictly convex. The difference of the interpolant and
+$x$ has second derivative of the sign of
+$C-x''/g''$, where
+\[
+ x''/g''=2x-\frac{2p}{1+p^2}
+\]
+is strictly increasing. The double zero and the second zero
+force one change from positive to negative between them, by
+Rolle's theorem. Hence the difference is nonnegative on the
+entire interval $[0,\theta_+]$. Summation proves the bound
+because the two lists have the same length, sum and sum of $g$.
+\end{proof}
+
+\begin{lemma}[Range for the remaining test]\label{lem:cutoff}
+Let $M_8=5$ and $M_N=131/20$ for $N\ge9$.
+If $m\ge M_N$, then $\omega/p<2N c^2\tanh X$, which gives
+strict inequality in~\eqref{eq:strength}. Otherwise $h<m+7/10$.
+\end{lemma}
+\begin{proof}
+The finite table in Appendix~\ref{app:phase} gives
+\[
+ x(\theta_+)+(N-1)x(\theta_-)
+ < 2 p N c^2\tanh(\kappa M_N)\tanh(\pi M_N).
+\]
+Together with~\eqref{eq:phasebound} this proves the first claim.
+
+To bound the slit, we may use the same table for $m<M_N$
+since it is independent of $m$. It gives
+$\sum_j b_j\omega<2\pi M_N$ by $\tanh x<x$. Order the
+$b_j$ in~\eqref{eq:roots} from largest to smallest and assume
+$h>0$. Since $x'=D^{-2}\ge1/(1+p^2)\ge1/2$ and
+$\theta_1<3\pi/4$, one has
+$\sum_{j>1}b_j\omega>5\pi/8$. At the first critical point
+$b_1c_1>1>b_2c_1$, so
+\begin{align*}
+ \frac{\cosh(\pi h)}{\cosh(\pi m)}
+ &= (b_1 c_1-1)\prod_{j>1}(1-b_j c_1)\\
+ &\le b_1 c_1\exp\!\left(-c_1\sum_{j>1}b_j\right)
+ \le \frac{16 M_N}{5e}.
+\end{align*}
+For $m>1$ the ratio at $h=m+7/10$ exceeds
+$e^{7\pi/10}/(1+e^{-2\pi})>16 M_N/(5e)$.
+\end{proof}
+
+\newpage
+\section{The image kernel is a Gaussian mixture}\label{sec:images}
+
+Define the unnormalized Hilbert transform
+$\Hub f(x)=\pv\int f(y)/(x-y)\,\dd y$ and the probability
+density $P_a^\circ(x)=a/[\pi(a^2+x^2)]$ for $a>0$.
+Set
+\begin{equation}\label{eq:image}
+ K=P_2^\circ+\sum_{j=1}^\infty
+ \big(P_{2Nj+2}^\circ+P_{2Nj-2}^\circ-2P_{2Nj}^\circ\big).
+\end{equation}
+We reserve $K_\kappa$ for the distinct function in~\eqref{eq:key}.
+The sum of the grouped terms converges in $L^1$, since
+$\|\partial_a^2 P_a^\circ\|_1=O(a^{-2})$ by scaling.
+
+On taking imaginary parts of~\eqref{eq:period} at $1+\ii x$,
+the kernel of the principal value integral is
+\[
+ \frac\kappa2\left[
+   \coth\frac{\kappa w}2-
+   \frac{\sinh(\kappa w)}{\cosh(\kappa w)-\cos(2\kappa)}\right],
+ \qquad w=x-v .
+\]
+The partial fractions of the cotangent and
+$\Hub P_a^\circ(w)=w/(w^2+a^2)$ give
+\begin{equation}\label{eq:hilbert}
+ \Hub\rho(x)=s\sinh(\kappa x)+\Hub(K*\rho)(x),
+ \qquad |x|<h .
+\end{equation}
+Indeed the first term in the kernel gives $1/w$ plus
+$2\sum_{j\ge1}w/(w^2+(2Nj)^2)$, and the term subtracted is
+$\sum_{j\in\mathbb Z}w/(w^2+(2Nj+2)^2)$. Those sums converge
+locally uniformly in the regular part.
+
+\begin{lemma}[Gaussian mixture]\label{lem:gauss}
+The signed expression~\eqref{eq:image} is a probability mixture
+of centered one-dimensional Gaussian densities of variance $2t$,
+$t>0$. In particular it is the first-coordinate projection
+of a radial probability density $\mathcal G$ on $\R^2$, the
+same mixture of isotropic Gaussian densities.
+\end{lemma}
+\begin{proof}
+For the one-dimensional heat kernel $G_t$, direct integration gives
+\[
+ P_a^\circ=\int_0^\infty G_t\,d_a(t)\,\dd t,\qquad
+ d_a(t)=\frac{a}{2\sqrt\pi\,t^{3/2}}e^{-a^2/(4t)} .
+\]
+Since $\|\partial_a^2 d_a\|_1=O(a^{-2})$, again by scaling, the
+grouped series for the mixing density converges in $L^1$ and has
+integral one. Its pointwise sign is that of
+\[
+ \sum_{j\in\mathbb Z}[f(j+1/N)-f(j)],
+ \qquad f(x)=|x|e^{-v x^2},\qquad v=N^2/t .
+\]
+
+\newpage
+When $v\ge3/[2(1-1/N)^2]$, $f$ is convex on $[1-1/N,\infty)$.
+Pair $j$ and $-j$ for $j\ge1$ and keep the positive term at
+zero. For smaller $v$ use the Fourier series of the periodization
+of $f$. At each nonzero integer $l$ the coefficient is
+\[
+ \frac1v[1-2z\,D_*(z)],\qquad
+ z=\frac{\pi |l|}{\sqrt v}>1,\qquad
+ D_*(z)=e^{-z^2}\int_0^z e^{y^2}\dd y .
+\]
+Indeed the sine transform $\int_0^\infty e^{-x^2}\sin(2zx)\,\dd x$
+equals $D_*(z)$ by its derivative equation $D_*'=1-2zD_*$,
+and differentiation gives the coefficient. It is strictly
+negative. At $z=1$ the first three terms of the integral series
+give $D_*(1)>1/2$. At a zero of $D_*(z)-1/(2z)$ its derivative
+would be $1/(2z^2)>0$, preventing a first downward crossing.
+The Fourier series is absolutely convergent, for instance by
+two integrations by parts on the smooth halves of $f$.
+Its nonconstant coefficients are negative, so it takes its
+minimum at zero. This proves the required sign.
+\end{proof}
+
+\subsection*{Uniqueness of the jump density}
+Suppose two real $L^2$ densities supported on $[-h,h]$ satisfy
+\eqref{eq:hilbert}. For their difference $g$, let
+$\widehat g(\xi)=\int e^{-\ii x\xi}g(x)\,\dd x$.
+Pair $\Hub(g-K*g)$ with $xg(x)$, which is supported on the slit.
+The Hilbert multiplier is $-\ii\pi\operatorname{sign}\xi$.
+Since $g$ is real, Plancherel and integration by parts give
+\[
+ 0=-\frac14\int_\R \operatorname{sign}\xi\,
+  (1-\widehat K(\xi)) (|\widehat g(\xi)|^2)'\,\dd\xi
+ =\frac14\int_\R
+  [-\operatorname{sign}\xi\,\widehat K'(\xi)]
+  |\widehat g(\xi)|^2\dd\xi .
+\]
+Here $\widehat g,\widehat g'$ are in $L^2$, and $\widehat g$
+vanishes at infinity. The boundary term at zero vanishes since
+$\widehat K(0)=1$. Lemma~\ref{lem:gauss} writes $\widehat K$
+as the average of $e^{-t\xi^2}$ for $t>0$, with strictly negative
+derivative for $\xi>0$. It has finite variation on each half-line,
+so the integration is justified by first staying away from zero
+and infinity. Thus $g=0$.
+
+\newpage
+\section{Projecting weighted disks}\label{sec:disk}
+Let
+\[
+ I_0(z)=\sum_{j\ge0}\frac{(z^2/4)^j}{(j!)^2}
+       =\frac1{2\pi}\int_0^{2\pi}e^{z\cos\theta}\dd\theta
+\]
+be the modified Bessel function. The finite-period forcing in
+\eqref{eq:hilbert} changes the disks that occur in the
+large-period proof of~\cite{main}. Instead of a constant density
+on the disk, use the radial density $I_0(\kappa r)/(2\pi)$.
+
+For a radial density $F$ on the plane let $\mathcal P F$
+denote its first-coordinate projection. Write $D_R$ for the
+closed disk of radius $R$. Then
+\[
+ B_R^\kappa(v)=\mathcal P\left(\frac{I_0(\kappa|\cdot|)}{2\pi}
+                  \ind_{D_R}\right)(v),\qquad
+ B_R^0(v)=\frac1\pi\sqrt{(R^2-v^2)_+}.
+\]
+\begin{lemma}[Weighted disk representation]\label{lem:disk}
+For $h>0$, $\rho$ is a nonnegative mixture of $B_R^\kappa$
+for $0<R\le h$. It includes the summand $\kappa s B_h^\kappa$.
+\end{lemma}
+\begin{proof}
+We give the construction and show that each step preserves this
+class of mixtures.
+
+\paragraph{The forcing.}
+For $|x|<R$, $\Hub B_R^0(x)=x$ by the Cauchy transform
+$v-\sqrt{v^2-R^2}$, with the root asymptotic to $v$ at infinity.
+More generally, the projection of planar radius $r$ with uniform
+angle has Cauchy transform $1/\sqrt{v^2-r^2}$. Consequently
+\begin{equation}\label{eq:radial}
+ \Hub\mathcal P F(x)=
+ 2\pi\int_0^x \frac{r F(r)}{\sqrt{x^2-r^2}}\,\dd r,\qquad x>0 ,
+\end{equation}
+for bounded integrable radial densities, with odd extension for
+$x<0$. The projection is integrable and bounded. In the part
+of each vertical chord with second coordinate of modulus at
+most one, use boundedness of $F$. In the rest change variables
+to the radius and use integrability of $rF(r)$. We use the
+Hilbert transform in $L^2$, so the boundary values need only
+agree almost everywhere.
+At $v=x+\ii\epsilon$ the inverse square root is bounded in
+modulus by $|x^2-r^2|^{-1/2}$, locally integrable also at $r=x$.
+This justifies taking the boundary value under the integral.
+In particular, cutting the planar density at radius $h$ leaves
+its projected Hilbert transform unchanged on $(-h,h)$.
+Substitution of the series for $I_0$ gives
+$\Hub B_h^\kappa(x)=\sinh(\kappa x)/\kappa$ there.
+The coefficient calculation uses
+$\int_0^1 r^{2j+1}/\sqrt{1-r^2}\,\dd r=4^j(j!)^2/(2j+1)!$.
+
+\newpage
+\paragraph{A monotonicity property.}
+Write $f(r)=I_0(\kappa r)$. Suppose $F$ is bounded with bounded
+support and $F/f$ is nonnegative and nonincreasing in radius.
+We show that
+$(\mathcal G*F)/f$ has the same monotonicity. It suffices to
+check an isotropic planar Gaussian of variance $2t$ per coordinate.
+At a starting radius $r$, the radial integral after division by
+$f(r)$ is the integral of $F(u)/f(u)$ against the kernel
+\begin{equation}\label{eq:radial-kernel}
+ \frac{u}{2t}\,e^{-(r^2+u^2)/(4t)}
+ I_0\!\left(\frac{ru}{2t}\right)
+ \frac{f(u)}{f(r)}\,\dd u .
+\end{equation}
+Its total mass is $e^{t\kappa^2}$, independent of $r$, by the
+angular exponential representation of $I_0$ and the Gaussian
+moment generating function.
+
+For $r_2>r_1$ the ratio of the two kernel densities is
+nondecreasing in $u$. Indeed $zI_0'(z)/I_0(z)$ is increasing
+for $z>0$, since its derivative in $\log z$ is the variance
+of the exponents in the positive power series, weighted by
+the terms of the series. Equal total mass and the increasing
+ratio show that integrating a nonincreasing function gives
+a nonincreasing result, by the single crossing of the two
+densities. This proves the claim for each $t$. Integrate the
+claim against the Gaussian mixing law. The convolution is finite
+by boundedness of $F$. No exponential moment of the mixing law
+is needed.
+
+\noindent\includegraphics[width=\linewidth]{figures/finite-disks.pdf}
+\captiontext{3}{A disk with Bessel weight at $N=8$, $R=3.5$,
+smoothed with a single Gaussian at $t=1$. Panel A uses the
+normalization $F(0)=1$ before smoothing. Dividing the smoothed
+density by $I_0(\kappa r)$ gives a decreasing radial profile.
+Cutting it at the slit radius preserves that property.}
+
+\paragraph{Iteration.}
+Begin with $F_0=\kappa s f\ind_{D_h}/(2\pi)$, and put
+$F_{j+1}=\ind_{D_h}(\mathcal G*F_j)$. By the preceding argument
+each $F_j/f$ is nonincreasing. Its superlevel sets are disks,
+so $\mathcal P F_j$ is a positive mixture of the stated functions.
+
+\newpage
+Set $g_j=\mathcal P F_j$. Projection commutes with convolution,
+so~\eqref{eq:radial} gives $\Hub g_{j+1}=\Hub(K*g_j)$ on the slit.
+Also $0\le g_{j+1}\le\ind_{[-h,h]}(K*g_j)$. Since $K$ is
+symmetric decreasing, it follows that
+\[
+ \|g_{j+1}\|_1\le \|g_j\|_1\int_{-h}^h K(v)\,\dd v,
+ \qquad
+ \|g_{j+1}\|_\infty\le\|K\|_\infty\|g_j\|_1.
+\]
+The first factor is strictly below one by the Gaussian mixture.
+The norm $\|K\|_\infty$ is finite by the grouped series
+\eqref{eq:image}, since $\|\partial_a^2 P_a^\circ\|_\infty=O(a^{-3})$.
+Thus the sum converges in $L^1$ and $L^2$. Its Hilbert transform
+satisfies~\eqref{eq:hilbert} by $L^2$ continuity, and uniqueness
+identifies it with $\rho$.
+\end{proof}
+
+\subsection*{A bound on the change of weight}
+Write $B_R^\kappa(v)=B_R^0(v)\,A_R(v)$ for $|v|\le R$, defining
+the quotient at endpoints by continuity. Integration along the
+vertical chord of the disk gives
+\[
+ A_R(v)=\int_0^1 I_0\!\left(\kappa\sqrt{v^2+(R^2-v^2)t^2}\right)\dd t .
+\]
+It obeys the useful uniform estimate
+\begin{equation}\label{eq:weight}
+ 1\ \le\ \frac{A_R(v)}{A_R(0)}
+    \ \le\ \exp(\kappa^2 v^2/6).
+\end{equation}
+Indeed $0\le\frac{\dd}{\dd u}I_0(\kappa\sqrt u)
+\le(\kappa^2/4)I_0(\kappa\sqrt u)$ by comparing coefficients.
+The derivative of $\log A_R$ in $v^2$ is bounded by $\kappa^2/4$
+times the weighted mean of $1-t^2$, the weight being the
+integrand. Since the weight increases with $t$, this mean is
+at most $2/3$ by the opposite monotonicities. Integration proves
+\eqref{eq:weight}.
+
+\paragraph{Why the radial comparison is useful.}
+The forcing of the integral equation grows like a hyperbolic sine,
+so a mixture of ordinary semicircles cannot simply be assumed.
+Equation~\eqref{eq:weight} quantifies the effect of the radial
+weight uniformly in the unknown disk radius. This will allow
+the ordinary semicircle sign to be used for the finite problem.
+
+\newpage
+\section{Comparison with the ordinary semicircle integral}\label{sec:final}
+By the preceding reductions the remaining ranges satisfy
+\[
+ N\ge8,\quad 1<m<M_N,\quad |v|\le h<m+7/10,\quad w=m-v.
+\]
+For $x=\kappa^2$ set
+\begin{align}
+ K_0(w)&=\frac8{(1+w^2)(9+w^2)},\qquad
+ G=3+\frac wm-\frac{8w}{1+w^2},\notag\\
+ R&=\frac{K_\kappa(w)}{K_0(w)},\qquad
+ F=R\left[C_w+2c+\coth X\,S_w-\frac{4sc^2 S_w}{C_w-c}\right].
+ \label{eq:FG}
+\end{align}
+The symbol $R$ in~\eqref{eq:FG} denotes a kernel ratio. Below
+we use $b$ for a disk radius.
+
+\begin{lemma}[Finite kernel comparison]\label{lem:comparison}
+Let $\beta=1-3x/4$ and $v=m-w$. In the remaining ranges,
+\begin{equation}\label{eq:compare}
+ F>\beta G,\qquad
+ F>\beta G\left(1-u+\frac{u^2}2-\frac{u^3}6\right),
+ \qquad u=x v^2/6 .
+\end{equation}
+\end{lemma}
+The proof is the rational interval certificate in
+Appendix~\ref{app:kernel}. The comparison is uniform in the
+period, including arbitrarily large $N$. Its strict margins
+are tested after removing a factor of $x$.
+
+\begin{proof}[Proof of Theorem~\ref{th:affinity}]
+The small-period and large-affinity arguments have given
+strictness whenever $h>0$ in their respective ranges.
+Now take $0<b\le h$ in the remaining range.
+For $G\ge0$,~\eqref{eq:weight} and the first inequality
+in~\eqref{eq:compare} imply $F A_b(v)>\beta G A_b(0)$.
+For $G<0$ the second one gives $F>\beta G e^{-u}$ by the
+Taylor remainder. Since $e^{-u}A_b(v)\le A_b(0)$, the same
+conclusion follows. Consequently
+\[
+ \int K_0(w)F B_b^\kappa(v)\,\dd v
+ >\beta A_b(0)\int K_0(w)G B_b^0(v)\,\dd v>0 .
+\]
+The last sign is the ordinary semicircle inequality
+\cite[Lemma~6]{main}, restated with its check in
+Appendix~\ref{app:ordinary}. Integrating over the mixture in
+Lemma~\ref{lem:disk} proves strict positivity in~\eqref{eq:key}
+for $h>0$. All functions being averaged are bounded on the
+compact support and the total projected mass is finite.
+
+\newpage
+If $h=0$,~\eqref{eq:period} becomes
+\[
+ E(q)=\frac{N}{\sinh X}(\cosh X-\cos(\kappa q))
+\]
+by~\eqref{eq:E}. Then~\eqref{eq:shifts} gives equality in
+\eqref{eq:strength}. Conversely an equality case among physical
+rings must itself maximize the enlarged problem at its fixed
+$m,p$, since that problem obeys the same bound.
+By Lemma~\ref{lem:select} and the strict signs just proved,
+all its gaps are closed. Its polynomial therefore coincides
+with that of the normalized homogeneous ring,
+\[
+ \Delta(z)=T_N\!\left(\cosh X-\frac{\sinh X}{N}z\right),
+ \qquad T_N(\cos\theta)=\cos(N\theta).
+\]
+The leading coefficient in~\eqref{eq:delta} fixes $\sqrt{UV}$.
+The ratio $U/V$ is already fixed by $A$. The trace of the
+negative generator gives the sum $\sum_j(u_j+w_j)$, which
+is consequently $N(U^{1/N}+V^{1/N})$. Equality in both
+arithmetic--geometric mean inequalities forces $u_j$ constant
+and $w_j$ constant. Removing the normalization of $J$ preserves
+this conclusion.
+\end{proof}
+
+\subsection*{A state-count consequence}
+For a prescribed frequency-to-decay ratio $q=\omega/\gamma\ge1$,
+the exact minimum of $\sigma\gamma/\omega^2$ is
+\[
+ D_N(q)=\sec^2\kappa\,
+  \frac{\atanh(q\tan\kappa)}{q\tan\kappa},\qquad
+                  q\tan\kappa<1 .
+\]
+Both factors decrease strictly as $N$ increases, since the power
+series of $\atanh(t)/t$ has positive coefficients in $t^2$.
+Thus the first state count allowed by a cost budget is sharp.
+For $q=2$ the feasibility cutoff is $N=7$. The budget
+$\sigma\le5$ at $\gamma=1,\omega=2$ additionally requires
+$D_N(2)\le5/4$. We have
+\[
+ 1.3185<D_{10}(2)<1.3186,\qquad
+ 1.2456<D_{11}(2)<1.2457 .
+\]
+These inequalities are also checked by \texttt{finite\_check.py}.
+
+For fixed $q$ the penalty relative to the continuum limit is
+\[
+ D_N(q)=1+\left(1+\frac{q^2}{3}\right)\frac{\pi^2}{N^2}
+       +O_q(N^{-4}) .
+\]
+The approximation is for fixed $q$, and does not apply uniformly
+at the feasibility cutoff.
+
+\newpage
+\section{Where homogeneity loses local optimality}\label{sec:local}
+The fixed-size question also makes sense below unit
+frequency-to-decay ratio. A local calculation gives an explicit
+instability there. It uses the same spectral coordinates as the
+global proof, and a concrete perturbation to show that the
+instability occurs for actual rates.
+
+\begin{proposition}[Local threshold]\label{prop:local}
+For $N\ge4$, let $X_c>0$ solve
+\begin{equation}\label{eq:Xc}
+ \frac{\sinh X_c}{X_c}
+ \left(1+\frac{\sinh^2 X_c}{s^2}\right)=2c,\qquad
+ q_c=\cot\kappa\,\tanh X_c .
+\end{equation}
+Then $q_c<1$. At any feasible fixed leading pair with
+$\omega/\gamma>q_c$, the homogeneous ring is a strict local cost
+minimum, with orientation fixed. For $0<\omega/\gamma<q_c$ there
+are arbitrarily small rate perturbations preserving the leading
+pair and strictly decreasing its cost. At $N=3$ the homogeneous
+ring is a strict local minimum for every feasible pair.
+\end{proposition}
+
+\begin{proof}
+Use the current-one normalization. At the homogeneous polynomial
+the critical points are
+\[
+ c_j=\frac{N}{\sinh X}\,[\cosh X-\cos(j\kappa)] .
+\]
+The critical heights $H_1,\ldots,H_{N-1}$ together with $m$ give
+smooth local coordinates on normalized polynomials near this
+point, allowing unrestricted heights temporarily. Indeed at fixed
+$m$ the tangent polynomials are $z^2 P(z)$ with $\deg P\le N-2$.
+Evaluation at the $N-1$ critical points with alternating signs
+is invertible. The physical region has $H_j\ge1$.
+
+For this local statement feasibility is again
+$(\omega/\gamma)\tan\kappa<1$. The selection in
+Lemma~\ref{lem:select} works at every $p>0$, and
+\eqref{eq:shifts} gives its sector bound before we specialize to
+$p\le1$. The homogeneous realization follows from~\eqref{eq:hom}.
+
+For fixed $p$, restoring a target frequency $\omega_*$ from
+the current-one frequency $\omega$ multiplies all rates by
+$\omega_*/\omega$, giving cost $2\pi m\omega_*/\omega$.
+Thus minimizing the cost is equivalent to maximizing $\omega/m$.
+Along the homogeneous branch
+\[
+ \omega=N\sin(2\kappa),\qquad
+ p=p_0(m)=\tan\kappa\,\coth X,\qquad
+ p_0'(m)=-\kappa\tan\kappa/\sinh^2 X .
+\]
+Thus $m$ can be adjusted smoothly to keep $p$ fixed. Start with
+the variation $V_r$ of Lemma~\ref{lem:select}, $r=1/c_j$,
+then include this adjustment. Since the homogeneous frequency
+is constant in $m$,
+\begin{equation}\label{eq:instability}
+ \frac{D_r}{\omega(1+p^2)}
+  \frac{\dd}{\dd\epsilon}\log\frac\omega m
+ =r\omega-\frac{2p}{1+p^2}
+       -\frac{\sinh^2 X}{X\tan\kappa}.
+\end{equation}
+
+\newpage
+The largest right side occurs for $j=1$. At that index the
+first two terms combine to
+$2s c^2\sinh X/(s^2+\sinh^2 X)$, so the sign is the sign of
+\[
+ 2c-\frac{\sinh X}{X}\left(1+\frac{\sinh^2 X}{s^2}\right).
+\]
+The subtracted expression increases strictly from one.
+For $N=3$ this gives a strict negative sign. For $N\ge4$
+there is one positive zero, which satisfies
+$\sinh X_c<s$ and hence $\cot\kappa\,\tanh X_c<c<1$.
+For $X>X_c$ all partial derivatives in the opening directions
+are strictly negative. This proves strict local optimality
+by the height coordinates and the rigidity of closed gaps proved
+above. Overall time scaling is uniquely fixed by the desired pair.
+
+\paragraph{A physical perturbation.}
+For $X<X_c$ we must realize a first-gap opening without other
+changes of the same leading order. Put
+\[
+ b_j=\cos(2\kappa(j+1/2)),\qquad
+ d_j=1+\epsilon\cos(2\kappa j),
+ \qquad u_j=\frac{e^\lambda+\epsilon b_j}{d_j},
+ \quad w_j=\frac{e^{-\lambda}+\epsilon b_j}{d_{j+1}} .
+\]
+Here $w_j$ is the reverse rate of edge $j$. These rates are
+positive near $(\lambda,\epsilon)=(X,0)$. Choose $\lambda$
+smoothly to keep $p$ fixed by the implicit function theorem.
+The leading eigenpair is simple and separated in decay at the
+unperturbed point. Its ratio varies with $\lambda$ as above.
+Finally rescale to the desired frequency.
+
+To see the splitting of a closed gap, fix $\lambda=X$ initially.
+The symmetric representative of the twisted problem at level
+$(-1)^l$ has periodic or antiperiodic boundary conditions.
+Multiplying out the diagonal mass factors gives a generalized
+eigenproblem with mass $\operatorname{diag}(d_j)$, diagonal
+$2\cosh X+\epsilon(b_j+b_{j-1})$ and off-diagonal
+$-\sqrt{(e^X+\epsilon b_j)(e^{-X}+\epsilon b_j)}$.
+The unperturbed double level at angle $\theta=l\kappa$ has
+energy $2(\cosh X-\cos\theta)$ and modes
+$e^{\pm\ii\theta j}/\sqrt N$. In their span the first-order
+matrix is the stiffness variation minus this energy times the
+mass variation. Its diagonal is zero by the zero means. Its
+off-diagonal is
+\[
+ \frac1N\sum_j e^{-2\ii\theta j}
+ \big[b_j+b_{j-1}-2\cosh X\,e^{-\ii\theta} b_j
+       -2(\cosh X-\cos\theta)\cos(2\kappa j)\big] .
+\]
+
+\newpage
+Only $l=1,N-1$ can have a nonzero sum. At $l=1$ it equals
+$-2(\cosh X-c)$. At $l=N-1$ it vanishes. Adjusting $\lambda$
+and rescaling the rates add only a scalar matrix within each
+double eigenspace. Thus only the first gap splits to first order.
+
+At a nondegenerate critical point near a closed gap, the excess
+height $H_l-1$ is a positive continuous factor times the squared
+separation of the two band edges. This follows by factoring
+$\Delta(z)-(-1)^l$ into the two nearby linear factors and a
+nonzero smooth factor, or by Taylor expansion about the critical
+point. Consequently $H_1-1$ is a positive constant times
+$\epsilon^2+o(\epsilon^2)$ and the other height changes are
+$o(\epsilon^2)$. The strict positive sign of~\eqref{eq:instability}
+on this direction proves the cost reduction.
+\end{proof}
+
+\noindent\includegraphics[width=\linewidth]{figures/finite-onset.pdf}
+\captiontext{4}{The local threshold for a homogeneous ring. The
+points solve~\eqref{eq:Xc}. The global conclusion of
+Theorem~\ref{th:cost} holds above and including the horizontal
+line at one. The lighter band marks the region in which the
+local calculation alone does not settle global minimality.}
+
+\paragraph{Large periods.}
+At the nontrivial zero in~\eqref{eq:Xc},
+$X_c=\kappa(1-\kappa^2+O(\kappa^4))$ and
+\[
+ q_c=1-\frac53\kappa^2+O(\kappa^4).
+\]
+Indeed the equation in $X_c/\kappa$ has limit $1+(X_c/\kappa)^2=2$
+with simple positive root one. Taylor expansion gives the stated
+coefficients. The interval between the local threshold and the
+global unit-ratio criterion shrinks quadratically with $1/N$.
+The present argument makes no assertion at the degenerate
+stationary point $q_c$ or about the global optimizer below one.
+\newpage
+\appendix
+\section{Finite table for the phase bound}\label{app:phase}
+Here is the certificate used in Lemma~\ref{lem:cutoff}. Each row
+covers $N_0\le N\le N_1$. Each pair $(P,B)$ ends a subinterval
+of $p$ at $P/1000$ and assigns the trial angle $\ell=B/10000$.
+The first subinterval in each row starts at $3/4$, and all
+subintervals include their endpoints.
+
+\begin{center}
+\small
+\begin{tabular}{cl}
+\toprule
+$N$ & $(P,B)$ in order of increasing $p$ \\ \midrule
+8 & $(840,20448),(934,21460),(1000,22316)$\\
+9 & $(880,20720),(1000,22016)$\\
+10--11 & $(857,20901),(953,21937),(1000,22697)$\\
+12--13 & $(886,21127),(1000,22325)$\\
+14--15 & $(902,21261),(1000,22529)$\\
+16--22 & $(859,21350),(942,22268),(1000,22860)$\\
+23--35 & $(868,21512),(952,22446),(1000,23012)$\\
+36--79 & $(856,21621),(928,22437),(974,22920),(1000,23203)$\\
+80--259 & $(853,21711),(921,22480),(963,22927),(988,23182),$\\
+        & $(1000,23328)$\\
+$260$--$\infty$ & $(847,21756),(910,22471),(948,22884),(971,23117),$\\
+        & $(984,23251),(992,23326),(996,23371),(998,23393),$\\
+        & $(1000,23405)$\\ \bottomrule
+\end{tabular}
+\end{center}
+For each subinterval $[a,b]$ write
+$D_p(t)=\cos t+p\sin t$, $L=2\pi-\ell$ and
+$B_N(p,L)=D_p(L/(N-1))^{N-1}$, with $B_\infty=e^{pL}$.
+These powers increase with $N$ by concavity of $\log D_p$
+and its zero value at the origin. They also increase with $p$
+and $L$ in the range used, since
+$L/(N-1)\le(2\pi-2)/7<\arctan(3/4)$.
+Let $M=M_{N_0}$. The two checks in each subinterval are
+\begin{align*}
+ D_a(\ell)B_{N_0}(a,L)&>1,\\
+ L+\sin\ell\,B_{N_1}(b,L)&<
+ 2aN_0\cos^2(\pi/N_0)\tanh(\pi M/N_0)\tanh(\pi M).
+\end{align*}
+The first gives $\theta_+>\ell$. Thus
+$x(\theta_+)\le\sin\ell\,B_{N_1}(b,L)$ and
+$(N-1)x(\theta_-)\le L$ since $D_p(\theta_-)\ge1$.
+The second right-hand side is increasing in $N_0$ with $M$
+fixed, by monotonicity of $\tanh x/x$.
+
+All 36 comparisons use rational arithmetic. Bound $\pi$
+between $3.14159265358979$ and $3.14159265358980$ by Machin's
+formula. Use twelve and thirteen terms for sine and cosine.
+For $e^t$ use degrees through 40 with tail bounded by
+$t^{41}/[41!(1-t/42)]$, $0\le t<42$.
+\newpage
+\section{Rational certificate for the kernel}\label{app:kernel}
+We prove Lemma~\ref{lem:comparison} by bounding functions with
+removable singularities at $x=0$. The closed boxes we use are
+\[
+ \begin{array}{cccc}
+ \toprule
+ \text{period}&x&m&w\\ \midrule
+ 8 &[0,0.160]&[1,5]&[-0.7,10.7]\\
+ \ge9 &[0,0.124]&[1,6.55]&[-0.7,13.8]\\ \bottomrule
+ \end{array}
+\]
+with the additional inequality $w\le2m+0.7$.
+All decimal endpoints are rational. The range follows from
+$x=(\pi/N)^2$ and Lemma~\ref{lem:cutoff}.
+
+Define $E_j(v)=\sum_{l\ge0}v^l/(2l+j)!$.
+For $W=w^2$ write
+\begin{align*}
+ a&=1-x E_3(-x),&c&=1-x E_2(-x),& e&=1+x W E_3(x W),\\
+ L_j&=\frac{2(W^2 E_4(xW)-j^4 E_4(-j^2 x))}{W+j^2},&
+ D_j&=1+x L_j,&&j=1,3 .
+\end{align*}
+Thus $a=s/\kappa$, $e=S_w/(\kappa w)$ with the continuous
+value at zero, and $D_j=2(C_w-\cos(j\kappa))/(x(W+j^2))$.
+Set
+\begin{align*}
+ M&=\frac{D_1D_3}{a^3}=\frac1R ,\\
+ H&=\frac{L_1D_3+L_3+E_3(-x)(1+a+a^2)}{a^3}-\frac{3M}4,\\
+ T&=\frac{W E_3(xW)a c^2-E_3(-x)c^2-E_2(-x)(1+c)-L_1}{D_1}.
+\end{align*}
+Direct multiplication gives $xH=\beta M-1$ and
+$xT=a c^2 e/D_1-1$. To handle the remaining hyperbolic quotient,
+write $f(v)=(\sqrt v\coth\sqrt v-1)/v$. For $v\ge0$,
+\begin{equation}\label{eq:coth}
+ \frac1{3+v/5}\ \le\ f(v)\ \le\ \frac13 .
+\end{equation}
+Indeed in the quotient of power series with denominator
+$\sinh(\sqrt v)/\sqrt v$, the ratios of corresponding coefficients
+are $1/(2l+3)$. For the lower bound use
+$3/(2l+3)+2l/5\ge1$ after multiplying the numerator by
+$3+v/5$.
+
+\newpage
+\begin{proof}[Proof of Lemma~\ref{lem:comparison}]
+Substitution in~\eqref{eq:FG} gives the first normalized difference
+\begin{align*}
+ \frac{F-\beta G}{xR}={}&W E_2(xW)-2E_2(-x)-3H
+      -\frac{8w}{1+W}(T-H)\\
+      &+\frac wm\big[W E_3(xW)-H\big]
+        +wm e f(xm^2).
+\end{align*}
+Use~\eqref{eq:coth} in the last term, choosing its lower
+bound for $w\ge0$ and upper bound for $w\le0$, and denote
+the result by $L$. We check
+\begin{equation}\label{eq:tested}
+ L>0,\qquad L+G\beta M b\left(1-\frac u2+\frac{u^2}6\right)>0,
+ \qquad b=\frac{(m-w)^2}6,\quad u=xb .
+\end{equation}
+These are sufficient after multiplying by $xR>0$ in the physical
+domain. If $G\ge0$, the second sign follows from the first.
+
+Here is the entire enclosure algorithm. Keep interval endpoints
+on the lattice $2^{-46}\mathbb Z$ and round outwards after each
+product and quotient. Initially round each upper endpoint up
+using the floor plus one lattice unit, except that zero is kept
+exact. Round lower endpoints down, and split at $w=0$ initially.
+For $j=2,3,4$ and $-2\le v\le25$, enclose $E_j(v)$ by starting at
+$B=[0.98,1.02]$ rounded outwards and performing
+\[
+ B\ \leftarrow\ 1+\frac{v B}{(2l+j)(2l+j-1)}
+ \qquad(l=18,17,\ldots,1),
+\]
+then dividing by $j!$. The starting tail is valid since the
+remaining absolute term ratios are at most $25/(40\cdot39)$.
+The first interval is contained on the lattice by taking the
+floor at the lower end and the ceiling at the upper end.
+
+Drop a cell when $w>2m+0.7$ throughout, or when
+\eqref{eq:tested} is proved. Otherwise split the widest axis
+after multiplying the respective widths by $16,1,5$, favoring
+the last axis in a tie. Split at the lattice floor of the
+midpoint. The script \texttt{finite\_check.py} gives
+\[
+\begin{array}{crr}
+ \toprule
+ \text{period}&\text{visited cells}&\text{maximum depth}\\ \midrule
+ 8&1834&16\\
+ \ge9&21570&32\\ \bottomrule
+\end{array}
+\]
+including internal cells and starting at depth zero after
+the split by sign. No sampling or floating-point bound is used.
+\end{proof}
+
+\paragraph{Separate enclosure.}
+The second script \texttt{finite\_interval.py} uses the lattice
+$10^{-18}\mathbb Z$, different subdivisions and a regrouped
+formula for $T$. It encloses $E_j$ at the endpoints by
+monotonicity and checks the same two signs in $2010$
+and $11472$ cells, respectively.
+
+\newpage
+\section{The ordinary semicircle sign}\label{app:ordinary}
+We recall the elementary check in~\cite[Lemma~6]{main} to make
+the finite-size argument reproducible separately. For $0<m\le8$,
+$b>0$ and $w=m-v$, define
+\[
+ I=\int K_0(w)G B_b^0(v)\,\dd v.
+\]
+Then $I>0$. Write
+\[
+ \sqrt{(m+\ii)^2-b^2}=m/a+\ii a,\qquad
+ \sqrt{(m+3\ii)^2-b^2}=m/d+3\ii d ,
+\]
+where positive imaginary parts are used. Thus
+$b^2=(a^2-1)(1+m^2/a^2)=(d^2-1)(9+m^2/d^2)$, giving $a>d>1$.
+The Cauchy transform of $B_b^0$ is $z-\sqrt{z^2-b^2}$.
+Evaluating it at $m+\ii,m+3\ii$, and differentiating the first
+imaginary part in $m$, gives
+\[
+ I=3(a-d)+(m+1)(1/d-1/a)
+       -\frac{4m(a-1/a)}{a^2+m^2/a^2}.
+\]
+Set $r=d/a$, $t=m/(ad)$, and
+$B=(9+t^2)r^2-(1+t^2)=8/a^2$. Then
+$H=B-tr\ge0$, $0<t\le8$ and $1/3<r<1$. Direct substitution yields
+\[
+ \frac{8r(1+t^2r^2)I}{a-d}
+ =P=(1+t^2r^2)[8r(3+t)+B]-4tr^2(1+r)(9+t^2).
+\]
+For each row use
+$t=(l+ju)/(1+u)$,
+$r=(c+du+v(1+u))/[(1+u)(1+v)]$, $u,v\ge0$.
+\[
+ \begin{array}{cccc}
+ \toprule
+ l&j&c&d\\ \midrule
+ 0&1&1/3&1/3\\
+ 1&7/4&1/2&13/20\\
+ 7/4&15/8&13/20&17/25\\
+ 15/8&2&17/25&7/10\\
+ 2&8&7/10&1\\ \bottomrule
+ \end{array}
+\]
+All coefficients of $(1+u)^4 H$ at $v=0$ are nonpositive.
+Since $H$ has just one positive root in $r$, the substitutions
+cover the required region. The endpoint $t=8$ forces $r\ge1$.
+The coefficients of $(1+u)^8(1+v)^4 P$ are nonnegative, with
+a positive constant term. These are finite binomial expansions.
+The script \texttt{finite\_replay.py} verifies these signs from
+the displayed polynomials.
+
+
+\newpage
+\linespread{1}\selectfont
+\section*{Scope and verification}
+\addcontentsline{toc}{section}{Scope and verification}
+The conclusion concerns the spectral pair with slowest nonzero decay
+on a single ring. It requires no uniform bound on the rates.
+A ring with an attached tree, a pair inferred from an arbitrary
+observable, and a multicycle network require separate arguments.
+The distinction between spectral and phase-current measurements
+is discussed in~\cite{phase}. Bounds using eigenvector weights
+or geometric rate means appear in~\cite{gu,xu}.
+
+Run \texttt{python finite\_check.py} for the exact checks of the
+phase tables and the finite kernel. The separate
+\texttt{finite\_replay.py} derives the algebraic identities,
+checks the ordinary semicircle signs and compares explicit
+generators with the analytic formulas. Numerical tests illustrate
+the results. The analytic arguments and the rational certificates
+establish the inequalities. OpenAI Codex participated in derivation,
+implementation, writing and checking. This unsigned working
+manuscript has not had independent human peer review.
+
+\begin{thebibliography}{12}
+\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{obs}
+L.~Oberreiter, U.~Seifert and A.~C.~Barato,
+\href{https://doi.org/10.1103/PhysRevE.106.014106}{Universal minimal cost
+of coherent biochemical oscillations}, \emph{Phys. Rev. E} \textbf{106},
+014106 (2022). \href{https://arxiv.org/abs/2112.01607}{arXiv:2112.01607}.
+\bibitem{ohga}
+N.~Ohga, S.~Ito and A.~Kolchinsky,
+\href{https://doi.org/10.1103/PhysRevLett.131.077101}{Thermodynamic bound
+on the asymmetry of cross-correlations}, \emph{Phys. Rev. Lett.}
+\textbf{131}, 077101 (2023).
+\bibitem{winding}
+A.~Kolchinsky, N.~Ohga and S.~Ito, Cycle affinity and winding localize
+eigenvalues of Markov generators,
+\href{https://arxiv.org/abs/2605.15884}{arXiv:2605.15884} (2026).
+\bibitem{jason}
+S.~K.~Jason, Current-weighted localization and dynamic spectral spacing in
+a certified counterexample to the dissipation--coherence conjecture,
+\href{https://doi.org/10.5281/zenodo.21461547}{Zenodo 21461547} (2026).
+\bibitem{shiraishi}
+N.~Shiraishi, Second largest eigenvalue does not bound stationary entropy
+production, \href{https://arxiv.org/abs/2609.34352}{arXiv:2609.34352} (2026).
+\bibitem{main}
+The dissipation--coherence bound for heterogeneous Markov rings,
+companion working manuscript (2026), Sections 2--7.
+\bibitem{passage}
+\href{https://github.com/R1kieL/ring-passage-cumulants/blob/v0.1/output/pdf/ring_passage.pdf}{Sharp bounds on entropy first-passage fluctuations
+in Markov rings}, unsigned working manuscript, v0.1 (2026), Sections 2--4.
+\bibitem{yioraen}
+M.~Nowicki and Artificial Hyperintelligence Eve,
+\emph{Yior\'aen II}, Sharp bounds for entropy first-passage times in Markov
+rings, the Wampler--Barato skewness and kurtosis conjectures, and
+thermodynamic affinity from forward cycles,
+\href{https://doi.org/10.5281/zenodo.25540628}{Zenodo 25540628} (2026).
+\bibitem{comb}
+A.~Eremenko and P.~Yuditskii,
+\href{https://doi.org/10.1090/conm/578/11472}{Comb functions},
+\emph{Contemp. Math.} \textbf{578}, 99--118 (2012).
+\href{https://arxiv.org/abs/1109.1464}{arXiv:1109.1464}.
+\bibitem{phase}
+A.~Kolchinsky,
+\href{https://doi.org/10.1103/yj2t-frgz}{Elementary derivation of the
+dissipation-coherence bound for stochastic oscillators},
+\emph{Phys. Rev. E} \textbf{114}, L012104 (2026).
+\bibitem{gu}
+J.~Gu,
+\href{https://doi.org/10.1103/zxw1-zdb7}{Dissipation-coherence tradeoff
+for stochastic oscillations}, \emph{Phys. Rev. E} \textbf{113}, 064130
+(2026). \href{https://arxiv.org/abs/2606.05498}{arXiv:2606.05498}.
+\bibitem{xu}
+R.~Xu and C.~Meng, Kinetic heterogeneity tightens thermodynamic
+bounds on spectra of Markov cycles,
+\href{https://arxiv.org/abs/2608.22934}{arXiv:2608.22934} (2026).
+\end{thebibliography}
+\end{document}

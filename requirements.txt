@@ -1,0 +1,9 @@
+# The exact checks in verify.py, witnesses.py, finite_check.py and
+# finite_interval.py use the Python standard library only.
+# Rebuild and supplementary checks on CPython 3.12.
+numpy==2.2.6
+sympy==1.13.1
+mpmath==1.3.0
+reportlab==4.4.9
+pillow==13.0.0
+charset-normalizer==3.5.3

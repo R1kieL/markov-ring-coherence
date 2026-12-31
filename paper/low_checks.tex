@@ -1,0 +1,121 @@
+\newpage
+\section{Numerical illustrations and checks}\label{sec:checks}
+Equations \eqref{eq:arctan} and \eqref{eq:physical} give a scalar
+evaluation without a spatial finite-element discretization.
+At fixed $a$ and $b$, the arctangent contraction determines $k$.
+The negative energy $-d$ uses a real equation. Integrate
+\eqref{eq:momentum} from zero to $-d$ with
+$v=-b\sinh^2 t$ to obtain
+\[
+ a=\int_0^{\operatorname{arsinh}\sqrt{d/b}}
+         \frac{C+Lb\sinh^2 t}{\sqrt{1+b\sinh^2 t}}\,\dd t .
+\]
+The integrand is positive and increasing. The ratio
+$(1+d+x^2-y^2)/(2xy)$ increases as $b$ decreases by
+Sections~\ref{sec:scalar} and~\ref{sec:lame}. This gives a
+bisection for the required angle. The remaining search variable
+is $a$.
+
+\paragraph{Values at trial affinities.}
+Here $\gamma=1$. The symbol $\beta$ denotes $-\log b$.
+The first three columns specify parameters of nearly minimizing
+diffusions. Values are rounded after calculation. They are
+numerical illustrations of the scalar minimization, with no
+claim of certified decimal enclosures of its minimum.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $A$ & $\beta$ & $\sigma$ & $\sigma p^2$\\
+\midrule
+1.10 & 8.045 & 4.009 & 0.81261 &0.98326\\
+1.50 & 15.874 & 10.712 & 0.33063 &0.74391\\
+2 & 29.358 & 19.633 & 0.10061 &0.40246\\
+3 & 70.734 & 44.047 & 0.0082391 &0.074152\\
+4 & 132.216 & 78.285 & $5.9384\cdot10^{-4}$ &0.0095014\\
+6 & 315.320 &176.586 & $2.3875\cdot10^{-6}$ &$8.5949\cdot10^{-5}$\\
+8 & 577.958 &314.503 & $7.8113\cdot10^{-9}$ &$4.9992\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\fig{low-size}{2}{The finite-size transition in
+Theorem~\ref{bk:transition}. Left, $\Phi(K)$. Right, $\alpha_K$.
+At $K=1$ the lowest cost is asymptotically about $33\%$ higher than
+at unrestricted size. Here $K=\pi^2 p^2/(2N)$.}
+
+\newpage
+\paragraph{Review and reproducibility.}
+The standalone computations in \texttt{bottleneck.py} test the
+slow-site determinant and the matching of the complex root.
+For finite size \texttt{realize.py} reconstructs positive rates
+using the critical-point coordinates and the Jacobi inverse.
+Its high-precision continuation is a numerical diagnostic.
+The calculator \texttt{low.py} implements the one-gap search in
+the table. It uses double precision and a finite logarithmic scan
+with local refinement. The cost is less sensitive to the last
+digits of $A$ than the location of the minimum.
+The script \texttt{low\_figures.py} draws the two vector figures.
+
+For the Lam\'e construction \texttt{low\_check.py} checks the
+polynomial identities for the Bloch solutions and independently
+expands the small-angle expressions. It also integrates the
+original phase in \eqref{eq:momentum} and constructs the physical
+drift from $r(x)=\operatorname{dn}^2(x\mid1-b)$.
+For $p=1.1,1.5,2,3$ it diagonalizes the negative generator on
+Fourier modes $-96,\ldots,96$ with drift coefficients computed
+from 512 samples. The checks use the leading nonstationary
+pair and test its separation from the next mode. Spectral
+truncation is a diagnostic. The mathematical ordering was proved
+using the conformal map.
+
+The analysis concerns strictly positive rates on a simple ring and
+smooth elliptic overdamped circle diffusions. Neither eliminating
+hidden side branches nor fitting a damped cosine to one observable
+ensures the hypotheses. OpenAI Codex developed the analysis,
+manuscript and checks. Independent human peer review is pending.
+
+\begin{thebibliography}{12}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{obs}
+L.~Oberreiter, U.~Seifert and A.~C.~Barato,
+\href{https://doi.org/10.1103/PhysRevE.106.014106}{Universal minimal
+cost of coherent biochemical oscillations}, Phys. Rev. E \textbf{106},
+014106 (2022).
+\bibitem{ring}
+\emph{The dissipation--coherence bound for heterogeneous Markov rings},
+companion working manuscript, \texttt{coherence.pdf} (2026).
+\bibitem{finite}
+\emph{The least dissipative Markov ring at a fixed number of states},
+companion working manuscript, \texttt{finite.pdf} (2026).
+\bibitem{shiraishi}
+N.~Shiraishi, Second largest eigenvalue does not bound stationary
+entropy production, \href{https://arxiv.org/abs/2609.34352}{arXiv:2609.34352} (2026).
+\bibitem{comb}
+A.~Eremenko and P.~Yuditskii,
+\href{https://doi.org/10.1090/conm/578/11472}{Comb functions},
+Contemp. Math. \textbf{578}, 99--118 (2012).
+\bibitem{passage}
+\href{https://github.com/R1kieL/ring-passage-cumulants/blob/v0.1/output/pdf/ring_passage.pdf}{Sharp bounds on entropy first-passage fluctuations in Markov rings},
+working manuscript, v0.1 (2026).
+\bibitem{yioraen}
+M.~Nowicki and Artificial Hyperintelligence Eve, Yior\'aen II,
+Sharp bounds for entropy first-passage times in Markov rings,
+the Wampler--Barato skewness and kurtosis conjectures, and
+thermodynamic affinity from forward cycles,
+\href{https://doi.org/10.5281/zenodo.25540628}{Zenodo 25540628} (2026).
+\bibitem{kk}
+E.~Korotyaev and A.~Kutsenko, Marchenko--Ostrovski mappings for periodic
+Jacobi matrices, \href{https://arxiv.org/abs/0710.2833}{arXiv:0710.2833} (2007).
+\bibitem{teschl}
+G.~Teschl, \href{https://www.mat.univie.ac.at/~gerald/ftp/book-jac/jacop.pdf}{Jacobi Operators and Completely Integrable Nonlinear Lattices},
+AMS, Math. Surveys and Monographs \textbf{72} (2000), Appendix B.
+\bibitem{seifert}
+U.~Seifert, Stochastic thermodynamics, fluctuation theorems and molecular
+machines, Rep. Prog. Phys. \textbf{75}, 126001 (2012).
+\bibitem{lame}
+F.~Correa, V.~Jakubsk\'y and M.~S.~Plyushchay,
+\href{https://doi.org/10.1103/PhysRevA.92.023839}{$PT$-symmetric invisible
+defects and confluent Darboux--Crum transformations},
+Phys. Rev. A \textbf{92}, 023839 (2015),
+\href{https://arxiv.org/pdf/1506.00991\#page=16}{Sec.~5.2}.
+\end{thebibliography}

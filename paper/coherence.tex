@@ -1,0 +1,1059 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=23mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The dissipation--coherence bound for heterogeneous Markov rings},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily Dissipation and coherence on a ring}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\pv}{\operatorname{p.v.}}
+\newcommand{\RE}{\operatorname{Re}}
+\newcommand{\IM}{\operatorname{Im}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Pol}{\mathcal P}
+\newcommand{\captiontext}[2]{\par\smallskip\noindent\parbox{\linewidth}{\small\textbf{Figure #1.} #2}\par}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The dissipation--coherence bound\\[3pt]
+for heterogeneous Markov rings\par}
+\vspace{7pt}
+{\small\sffamily Working manuscript \enspace$\cdot$\enspace 31 December 2026}
+\end{center}
+\begin{abstract}
+How much entropy must a stochastic clock produce if its slowest mode
+oscillates? We prove the Oberreiter--Seifert--Barato bound for every
+finite bidirectional nearest-neighbor ring. For a leading pair
+$-\gamma\pm\ii\omega$ with $\omega\ge\gamma$, the stationary entropy
+production rate is strictly greater than $\omega^2/\gamma$. The
+infimum at each fixed pair is exactly this value. Smooth elliptic
+diffusions on a circle attain equality precisely when a change of
+coordinate gives constant drift and diffusivity. For every smaller
+frequency-to-decay ratio there are leading-mode counterexamples.
+If one drops spectral leadership, even a prescribed complex pair
+can coexist with arbitrarily small dissipation on a ring.
+The proof optimizes the location of a spectral root by moving the gaps
+of a periodic discriminant. In the limiting problem the jump of an
+inverse conformal map is a positive mixture of semicircles. The reason
+is that projections of uniform disks are preserved, up to mixing,
+by planar Cauchy convolution.
+\end{abstract}
+
+\section{What the slowest pair costs}
+Consider an autonomous continuous-time Markov chain on $N\ge3$ states
+in cyclic order. The edge $j\leftrightarrow j+1$ has forward rate $u_j$
+and reverse rate $w_j$. All rates are finite and strictly positive.
+There are no other edges or states. Orient the cycle so that
+\[
+ A=\log\frac{\prod_j u_j}{\prod_j w_j}>0,\qquad
+ J=\pi_j u_j-\pi_{j+1}w_j,\qquad \sigma=JA ,
+\]
+where $\pi_j$ are the stationary probabilities, $J$ is independent of
+$j$, and $\sigma$ is the entropy production rate in units of Boltzmann's
+constant~\cite{seifert}. At $A=0$ reversibility makes the spectrum real.
+A \emph{leading pair} has maximal real part among the nonzero generator
+eigenvalues. Throughout, $\gamma,\omega>0$.
+
+\begin{theorem}[Sharp cost on a ring]\label{th:main}
+If $-\gamma\pm\ii\omega$ is a leading pair and $\omega\ge\gamma$, then
+\begin{equation}\label{eq:cost}
+ \boxed{\qquad \sigma>\frac{\omega^2}{\gamma} .\qquad}
+\end{equation}
+At fixed $\gamma,\omega$ in this range, the right side is the infimum
+over all finite rings. It remains the infimum when the rates are
+restricted to be homogeneous in each direction.
+\end{theorem}
+
+Equivalently, the entropy $2\pi\sigma/\omega$ produced in one period
+exceeds $4\pi^2\mathcal N$, where $\mathcal N=\omega/(2\pi\gamma)$
+is the number of periods in one decay time.
+
+\newpage
+\subsection*{Why the hypotheses matter}
+Oberreiter, Seifert and Barato~\cite[Eq.~(1) and Fig.~2]{obs}
+proposed this cost bound with $\mathcal N\ge 1/(2\pi)$. They
+optimized numerically over rings through 55 states and extrapolated
+the threshold and the limiting straight line. We prove those two
+predictions for rings. A companion manuscript~\cite{finite} proves
+optimality of their homogeneous curve at each feasible size
+when $\omega\ge\gamma$. The general network assertion fails.
+Jason~\cite{jason} reported a two-cycle counterexample. Shiraishi~\cite{shiraishi}
+gave a multicycle family with finite limiting frequency and decay
+and vanishing dissipation. Gu~\cite{gu} proved a bound weighted by
+eigenvector delocalization and discussed the sharp homogeneous limit.
+The restricted question for unicyclic networks was also singled out
+in~\cite{ito}. We use the word ring in its nearest-neighbor sense
+throughout. Attaching a single extra state can change the spectral
+problem.
+
+The affinity bound $\omega/\gamma\le A/(2\pi)$
+\cite{ohga,kolchinsky} constrains the shape of a complex pair.
+Combining it with $\omega\le2\pi J$ would suffice, but this last
+inequality can fail even for a leading pair with $\omega>\gamma$
+(Section~\ref{sec:threshold}). The geometric rate means in the
+frequency bound of Xu and Meng~\cite{xu} do not encode $J$ either.
+The additional factor $J$ in the cost makes the time scale essential.
+For instance, burying a bottleneck somewhere on a ring can suppress
+$J$ exponentially. Section~\ref{sec:higher} shows how this can leave
+a faster oscillatory mode exactly in place. The results concern
+eigenvalues. An observable can suppress its leading spectral
+contribution, so a damped sinusoid in one measured trace requires
+an independent mode assignment.
+
+\begin{theorem}[Circle diffusions and the threshold]\label{th:diff}
+For a smooth uniformly elliptic overdamped diffusion on a circle,
+a leading oscillatory pair with $\omega\ge\gamma$ obeys
+$\sigma\ge\omega^2/\gamma$. Equality holds exactly for processes
+that become constant-drift, constant-diffusivity diffusions in a
+smooth circle coordinate. For every prescribed $0<\omega<\gamma$
+there are both diffusions and finite rings with this leading pair
+and $\sigma<\omega^2/\gamma$.
+\end{theorem}
+
+\begin{theorem}[A prescribed faster mode]\label{th:faster}
+Given any $\gamma,\omega>0$, there is a sequence of finite rings
+with the exact eigenvalues $-\gamma\pm\ii\omega$, stationary entropy
+production tending to zero and a strictly slower nonstationary
+mode. The ratio of forward to reverse rates out of each site can
+be kept fixed throughout the sequence.
+\end{theorem}
+
+\paragraph{Sharpness in Theorem~\ref{th:main}.}
+Set $\theta=2\pi/N$ and choose homogeneous rates by
+\[
+ u+w=\frac{\gamma}{1-\cos\theta},\qquad
+ u-w=\frac{\omega}{\sin\theta}.
+\]
+They are positive for large $N$. The first Fourier pair has the
+prescribed values and is leading. With $s=(\omega/\gamma)\tan(\theta/2)$,
+\[
+ \frac{\sigma\gamma}{\omega^2}
+ =\frac{\operatorname{artanh}s}{s}\sec^2(\theta/2)\longrightarrow1 .
+\]
+To handle arbitrary rates we first move one spectral gap at a time
+at fixed $\gamma/\omega$. The maximal frequency then has only one
+possible open gap. After taking a limit in the state count, the
+cost difference is linear in the jump across a slit. Projecting
+disks lets us prove the sign of this difference one radius at a time.
+
+\newpage
+\section{The spectral coordinate}\label{sec:coord}
+Write $a=A/2$ and $m=a/\pi$. Measure time in units of $J^{-1}$ so
+that $J=1$ and $\sigma=2\pi m$. The ratio $\omega^2/(\gamma\sigma)$
+is unchanged. We work with a positive decay variable $z$ for the
+negative of a generator eigenvalue, choosing the root in the upper
+half-plane. Put
+\begin{equation}\label{eq:defs}
+ z=\gamma+\ii\omega,\qquad p=\gamma/\omega,\qquad
+ \Q=\omega^2/\gamma=\omega/p.
+\end{equation}
+We first maximize $\Q$ at fixed $m,p$, even allowing $p>1$ in
+the reduction. This last freedom will matter at the diffusion threshold.
+
+\subsection*{A polynomial and a compact enlargement}
+Let $U=\prod u_j$, $W=\prod w_j$, and $L$ be the backward generator.
+In $L_\xi$ multiply only the two off-diagonal entries for one marked
+edge by $e^\xi,e^{-\xi}$ in the two directions. In the determinant
+only the two full cycles retain an exponential factor, giving
+\begin{equation}\label{eq:disc}
+ \det(-L_\xi-z I)=2\sqrt{UW}\,[\Delta(z)-\cosh(a+\xi)],
+ \quad \Delta(0)=\cosh a,\quad \Delta'(0)=-\sinh a.
+\end{equation}
+For the derivative, the eigenvalue of $L_\xi$ through zero has
+derivative $\pi^\top L'_0\mathbf1=J=1$. At $\xi=-a+\ii\phi$, a
+diagonal similarity and phase gauge transform $-L_\xi$ into a Hermitian
+matrix with positive quadratic form
+\[
+ \sum_j\left|\sqrt{u_j}\,f_j-
+ e^{\ii\phi/N}\sqrt{w_j}\,f_{j+1}\right|^2 .
+\]
+The edge products and total phase determine this similarity, and a
+zero vector of the form would require $U=W$. Thus every level
+$\Delta(z)=t$ for $-1\le t\le1$ has only positive real solutions,
+counting multiplicity.
+
+Allow \emph{all} real polynomials of degree $1\le d\le N$ obeying these
+level conditions and both normalizations in~\eqref{eq:disc}. Denote
+the class by $\Pol_N(m)$. At level zero
+\begin{equation}\label{eq:factor}
+ \Delta(z)=\cosh a\prod_{j=1}^N(1-b_j z),\quad
+ b_j\ge0,\qquad\sum b_j=\tanh a .
+\end{equation}
+This proves compactness. Indeed, for each level the property of having
+only real roots is closed under degree loss, and no nonpositive root
+is possible. At interior levels all roots are simple since a multiple
+root would lose real preimages on a nearby level. Hence $\Delta'$ has
+$d-1$ simple positive zeros $c_1<\cdots<c_{d-1}$, and the remaining
+constraints amount to
+\[
+ H_j=(-1)^j\Delta(c_j)\ge1.
+\]
+We call gap $j$ open when $H_j>1$. These coordinates, the gap
+variation and the degree-raising direction occur in passage-time
+optimization~\cite{passage} and~\cite[pp.~7--9]{yioraen}.
+Here we preserve a spectral angle. No inverse realization theorem
+is required.
+
+\newpage
+\subsection*{Reading off the leading pair}
+We include the mapping argument to specify the branch and handle
+open and closed gaps. This is the polynomial form of the classical
+comb representation~\cite{comb}. Write $\HH=\{z\in\C:\IM z>0\}$.
+
+\begin{lemma}[Comb map]\label{lem:comb}
+There is a conformal map $k$ from $\HH$ onto the half-strip
+$0<\RE q<d$, $\IM q>0$, with vertical segments from $j$ to $j+\ii h_j$
+removed, $h_j=\pi^{-1}\arcosh H_j$, such that
+\[
+ \Delta(z)=\cos(\pi k(z)),\qquad k(0)=\ii m .
+\]
+A leading nonreal pair corresponds exactly to the point $2+\ii m$
+when that point belongs to the slit domain. Its root is simple.
+\end{lemma}
+\begin{proof}
+Choose the exterior solution $B+B^{-1}=2\Delta$, $|B|>1$, and put
+$k=\ii\log B/\pi$ with the logarithm real at zero. The level
+conditions ensure analyticity in $\HH$. For $x_j(\phi)$ the $d$
+roots at level $\cos\phi$, logarithmic differentiation gives
+\[
+ k'(z)=\frac{\ii}{\pi^2}\int_0^\pi
+        \sum_{j=1}^d\frac{\dd\phi}{z-x_j(\phi)} .
+\]
+This follows first to the left of the spectrum by integrating
+$(\Delta-\cos\phi)^{-1}$, then by analytic continuation.
+In particular $\RE k'>0$, so $k$ is injective by integration along
+line segments. The real axis traverses the bands, with each gap
+going up and down the stated vertical slit. More explicitly, on every
+horizontal line in $\HH$, $\RE k$ increases from $0$ to $d$. At
+fixed $\RE k$, the derivative of $\IM k$ with respect to $\IM z$
+is $|k'|^2/\RE k'>0$, and the upper limit is infinite. Its lower
+limit is zero except at an open slit abscissa $j$, where it is $h_j$.
+Indeed, just above either side of $c_j$ inside the gap,
+$\RE k-j$ has opposite signs by the Cauchy--Riemann equations.
+These points bracket the preimage of $\RE k=j$ arbitrarily tightly.
+
+The roots at level $\cosh a$ in $\HH$ have $k=2l+\ii m$ with
+positive integer $l$. For the inverse $E=k^{-1}$, the real part
+increases strictly on the horizontal line $\IM q=m$ between slits,
+since $\RE E'>0$. At each intersected slit the two boundary values
+are real, in increasing order from left to right along the original
+gap. Specifically, the left bank is traced in the increasing-height
+half of the gap, the right bank in the decreasing-height half, by
+the same Cauchy--Riemann sign test above. This gives an upward jump in real part, possibly of size zero
+at a tip. On even slits these intersections account for the real
+roots at the same level. The left wall accounts for zero and the
+right wall can give a final real root. Therefore a nonreal leading
+pair is exactly the branch $l=1$. Simplicity follows from
+$\Delta'(z)\ne0$ off the real axis.
+\end{proof}
+
+\newpage
+\section{A phase constraint}\label{sec:phase}
+We need an upper bound on the first root independent of the degree.
+The estimate below also settles one range of strong driving directly.
+At a root with $k=2+\ii m$ put $x_j=b_j\omega$ and
+$\theta_j=-\arg(1-(p+\ii)x_j)$, each argument taken separately.
+Then
+\begin{equation}\label{eq:phase}
+ 0\le\theta_j<\pi/2+\arctan p,\qquad
+ \sum_j\theta_j=2\pi,\qquad
+ \sum_j\log(\cos\theta_j+p\sin\theta_j)=0.
+\end{equation}
+Indeed $\log\Delta=\log B+\log(1+B^{-2})-\log2$, with the second
+logarithm single-valued in the right half-plane. At the root it is
+real. The phase identity thus follows from~\eqref{eq:factor} with
+the logarithm continued from zero. The modulus gives the last identity.
+
+\begin{lemma}[A degree-independent bound]\label{lem:phase}
+Write $D(\theta)=\cos\theta+p\sin\theta$,
+$x(\theta)=\sin\theta/D(\theta)$ and
+$g(\theta)=p\theta-\log D(\theta)$. Let $\theta_*$ solve
+$g(\theta_*)=2\pi p$ in the stated interval. Then
+\begin{equation}\label{eq:cap}
+ \omega\tanh(\pi m)\le 2\pi-\theta_*+x(\theta_*).
+\end{equation}
+For $m\ge8$ and $3/4\le p\le1$ this implies $\Q<2\pi m$.
+\end{lemma}
+\begin{proof}
+We have $x(\theta_j)=x_j$ and $g'=(1+p^2)x$, so $g$ increases from
+zero to infinity. Since $\sum g(\theta_j)=2\pi p$, all angles are
+at most $\theta_*$. The derivative ratio
+\[
+ \frac{x'-1}{g'}=x-\frac{2p}{1+p^2}
+\]
+is increasing because $x'=D^{-2}$. Thus $(x-\theta)/g$ is increasing,
+by averaging this ratio with weight $g'$. Summing the bound at
+$\theta_*$ gives~\eqref{eq:cap}.
+
+For the second assertion use the following rational bounds. In each
+row $p\in[l,r]$, $u<\theta_*$, and the right side of~\eqref{eq:cap}
+is below $C<16\pi l(99/100)$.
+\[
+\begin{array}{cccc}
+\toprule l&r&u&C\\ \midrule
+3/4&17/20&43/20&33\\
+17/20&19/20&56/25&41\\
+19/20&1&231/100&44\\ \bottomrule
+\end{array}
+\]
+Indeed $(\cos u+l\sin u)e^{l(2\pi-u)}>1$, and
+$2\pi-u+\sin u\,e^{r(2\pi-u)}<C$. Use $D(\theta_*)=e^{-p(2\pi-\theta_*)}$
+and decreasing sine above $\pi/2$. For a rational check take
+$3141/1000<\pi<22/7$, ten and eleven terms of the sine and cosine
+series, and for $0\le v\le5$ the exponential series through degree
+20 with remainder at most $v^{21}/[21!(1-v/22)]$.
+Finally $\tanh(8\pi)>99/100$.
+\end{proof}
+
+\newpage
+\section{Why only the first gap survives}\label{sec:variation}
+At fixed $m,p$ maximize $\Q$ among polynomials in $\Pol_N(m)$ with
+an upper root at $k=2+\ii m$ having this $p$. We always start with
+a nonempty class. A maximum exists. Indeed, Lemma~\ref{lem:phase}
+bounds $\omega$, and the root cannot approach zero since the derivative
+at zero is fixed and the coefficients are uniformly bounded.
+The phase sum survives degree loss by allowing zero $b_j$ in
+\eqref{eq:factor}, so the limiting root is still on the first branch.
+
+\begin{proposition}[Gap selection]\label{prop:gaps}
+Every maximizer has degree $N$, and all gaps other than the first
+are closed. The optimal value increases strictly on passing to $N+1$.
+\end{proposition}
+\begin{proof}
+For $r_j=1/c_j$ write
+\begin{equation}\label{eq:variation}
+ V_{r_j}(x)=\frac{x^2\Delta'(x)}{1-r_j x},\qquad
+ V_0(x)=x^2\Delta'(x).
+\end{equation}
+The pole cancels. The first variation vanishes at all old critical
+points except $c_j$, where it equals $-c_j^3\Delta''(c_j)$ and raises
+the signed height $H_j$. The second vanishes at all old critical
+points and raises the degree by one. Both preserve the value and slope
+at zero. These variations can be tested at the old critical points
+themselves, as alternating values of magnitude at least one guarantee
+every level crossing. It suffices to check levels strictly inside
+$(-1,1)$ and then take limits.
+
+The selected root moves under $\dot\Delta=V_r$ by
+$\dot z=-z^2/(1-rz)$. Writing $D_r=|1-rz|^2$, differentiation gives
+\begin{align}
+ D_r\dot p&=|z|^2/\omega ,\label{eq:pflow}\\
+ D_r \dot{\Q}/\Q
+ &=r|z|^2-3\gamma-\omega^2/\gamma .\label{eq:qflow}
+\end{align}
+Suppose gap $j>1$ is open. Use
+$\Delta+\epsilon(s V_{r_1}-D_{r_j}V_{r_j})$, with $s$ near $D_{r_1}$.
+Equation~\eqref{eq:pflow} gives a smooth $s(\epsilon)$ preserving $p$
+exactly, by applying the implicit function theorem to the change in
+$p$ divided by $\epsilon$. This quotient has a removable singularity
+and nonzero $s$ derivative there. Positive small $\epsilon$ is feasible
+and~\eqref{eq:qflow} gives the strictly positive logarithmic gain
+$(r_1-r_j)|z|^2$ to first order. This rules out that gap.
+
+If the degree $d<N$, make the same perturbation with $r_j=0$.
+The old crossings persist, and the new leading term $-\epsilon x^2\Delta'$
+has opposite eventual sign to $\Delta$ on the positive axis.
+Retain a fixed point beyond the old crossings with
+$(-1)^d\Delta>1$ before taking $\epsilon$ small. This ensures an
+extra crossing of every level. The gain is $r_1|z|^2>0$. Applying
+this lift to a degree-$N$ optimum proves the final assertion.
+\end{proof}
+
+\newpage
+\section{The one-slit limit}\label{sec:limit}
+Proposition~\ref{prop:gaps} allows the degree to grow while the
+geometry of the inverse problem stays simple. Only one vertical slit
+remains, and the right wall recedes to infinity. We record the
+compactness argument for varying parameters as well, to allow
+approach to $p=1$ from either side.
+
+\begin{lemma}[Limiting map]\label{lem:limit}
+Let $N\to\infty$, $m_N\to m>0$, $p_N\to p>0$, and for each $N$
+take an optimum from Proposition~\ref{prop:gaps}. Along a subsequence
+the roots converge to $z=\gamma+\ii\omega$ with $\omega>0$.
+There are $h\ge0$ and a conformal map $E$ from
+\[
+ \mathcal D_h=\{q:\RE q>0,\ \IM q>0\}
+ \ \setminus\ \{1+\ii s:0<s\le h\}
+ \quad\hbox{onto }\HH
+\]
+with
+\begin{equation}\label{eq:E}
+ E(\ii m)=0,\qquad E'(\ii m)=\ii\pi,\qquad
+ E(2+\ii m)=z,\qquad E(\infty)=\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:phase} is locally uniform in positive $m,p$.
+The simple-root argument at zero is also uniform. Extract convergent
+roots $z_N\to z\in\HH$. The maps $k_N$ obey, uniformly in $N$,
+\begin{equation}\label{eq:kbound}
+ |k_N(v)|\le C(1+|v|),\qquad v\in\HH .
+\end{equation}
+For the imaginary part use $|B|\le2|\Delta|+1$ and
+$|\Delta(v)|\le\cosh(\pi m_N)e^{|v|}$. For the real part use the
+logarithm identity before Lemma~\ref{lem:phase} and
+$|\arg(1-b_j v)|\le 2\pi b_j|v|$, separating $b_j|v|<1/2$ from
+the complement. The path from zero to $z_N$ maps from the left
+wall to $\RE q=2$ and must cross $\RE q=1$ above the slit.
+Thus the slit heights stay bounded. Extract a limit $h$.
+
+The polynomials form a normal family by the same exponential bound.
+After extraction they converge locally uniformly, including derivatives,
+and the nonzero derivative at zero persists. Hence $k_N$ converge in
+a fixed neighborhood of zero with limiting derivative
+$1/(\ii\pi)$ there. By~\eqref{eq:kbound} extract a locally uniform
+limit $k$ in $\HH$, necessarily nonconstant. It maps into $\mathcal D_h$
+by the open mapping theorem and Hurwitz's theorem applied to each
+eventually omitted interior point of the slit, then openness at the tip.
+
+Every compact subset of $\mathcal D_h$ eventually lies in the finite
+domains. The inverses $E_N$ map to $\HH$ and have a subsequential
+limit there by normality after a Cayley transform, using
+$E_N(2+\ii m_N)=z_N\to z\in\HH$ to exclude boundary limits.
+Passing both inverse identities to the limit gives $E=k^{-1}$.
+The local inverse at zero fixes its first two normalizations.
+Bound~\eqref{eq:kbound} gives the last one.
+\end{proof}
+
+\newpage
+\subsection*{The jump across the slit}
+The inverse map has a useful representation that does not require a
+formula for the elliptic functions of a one-gap problem.
+
+\begin{lemma}[Jump representation]\label{lem:jump}
+There exist $\alpha>0$, $b\in\R$ and a bounded real even density
+$\rho$ supported on $[-h,h]$ such that
+\begin{equation}\label{eq:jump}
+ \frac{E(q)}{\alpha}=q^2+b+
+ \int_{-h}^h\rho(s)
+ \left(\frac1{q-1-\ii s}-\frac1{q+1-\ii s}\right)\dd s .
+\end{equation}
+For $h>0$ this density satisfies, for $|s|<h$,
+\begin{equation}\label{eq:jumpEq}
+ \pv\int\frac{\rho(t)}{s-t}\dd t
+ =2s+\int\frac{s-t}{4+(s-t)^2}\rho(t)\dd t.
+\end{equation}
+For $h=0$ the integral is absent.
+\end{lemma}
+\begin{proof}
+The map onto $\HH$ takes real boundary values on each open straight
+side, with the two banks of the slit treated separately. These
+standard polygonal boundary facts follow by boundary correspondence
+in prime ends and Schwarz reflection. More explicitly, at a corner
+of angle $\beta\pi$ a local power of exponent $1/\beta$ straightens
+the side, after which the reflected map is conformal at the point.
+The slit foot gives two right angles, the tip a single angle $2\pi$.
+All these values are finite since infinity corresponds to infinity.
+
+Reflect across both axes to extend $E$ to an even function, real
+under conjugation, off the two vertical segments centered at $\pm1$.
+The right angle at the origin gives a removable point there.
+At infinity the change of variable $q\mapsto q^2$ straightens the
+quadrant. Equivalently the reflected map has a pole there and maps
+the quadrant to the upper half-plane, forcing order two and a
+positive leading coefficient. Evenness gives
+$E(q)=\alpha(q^2+b+O(q^{-2}))$.
+
+Define $2\pi\alpha\rho(s)$ as the right bank value minus the left
+bank value of $E$ at $1+\ii s$. Reflection gives an even jump
+and the opposite jump at $-1+\ii s$. The density is smooth on the
+open segment and vanishes as a square root at its tips. Cauchy's
+formula applied to the decaying remainder gives~\eqref{eq:jump}.
+For the sign convention, the real part of
+$1/(\epsilon+\ii(s-t))$ tends to $\pm\pi\delta_s(t)$ as
+$\epsilon\to0^\pm$. The imaginary part on either bank must vanish.
+This gives~\eqref{eq:jumpEq}.
+\end{proof}
+
+\noindent\includegraphics[width=\linewidth]{figures/slit.pdf}
+\captiontext{1}{The extremal spectral coordinate. The first gap
+becomes a slit. Reflection across the imaginary axis produces a
+second slit two units away. This distance fixes the width of the
+Cauchy kernel in the next step.}
+
+\newpage
+\section{Why a disk enters the problem}\label{sec:disk}
+Let $\mathcal H f(s)=\pv\int f(t)/(s-t)\,\dd t$ and let
+$P_2(s)=2/[\pi(4+s^2)]$. Then~\eqref{eq:jumpEq} reads
+$\mathcal H\rho=2s+\mathcal H(P_2*\rho)$ on $(-h,h)$.
+Here $\mathcal H P_2(s)=s/(4+s^2)$, by partial fractions.
+Write
+\[
+ B_R(s)=\pi^{-1}\sqrt{(R^2-s^2)_+}.
+\]
+
+\begin{lemma}[Semicircle mixture]\label{lem:disk}
+The jump density is a nonnegative mixture of the functions $B_R$
+with $0<R\le h$. For $h>0$ it contains the summand $2B_h$.
+\end{lemma}
+
+\begin{proof}
+The Cauchy transform of a semicircle is
+\begin{equation}\label{eq:stieltjes}
+ \int \frac{B_R(s)}{v-s}\dd s=v-\sqrt{v^2-R^2},
+ \qquad \sqrt{v^2-R^2}\sim v\quad(v\to\infty).
+\end{equation}
+One may check the jump and decay or substitute $s=R\cos\theta$.
+In particular $\mathcal H B_R(s)=s$ for $|s|<R$.
+Thus replacing each radius $R$ of a mixture by $\min(R,h)$
+does not change its Hilbert transform on $(-h,h)$.
+
+The class of nonnegative integrable mixtures is closed under
+convolution with $P_2$. Indeed, $B_R$ is the first-coordinate
+projection of the density $1/(2\pi)$ on a planar disk of radius $R$.
+Also $P_2$ is the projection of the radial probability density
+$1/[\pi(4+|x|^2)^{3/2}]$ on $\R^2$. Projection commutes with
+convolution. Both planar densities are radially nonincreasing,
+and so is their convolution. By layer cake it suffices to check
+two disks, whose overlap decreases with separation, as follows by
+slicing parallel to the displacement. Layer cake again gives the
+desired mixture.
+
+Start with $f_0=2B_h$. Form $f_{j+1}$ by convolving $f_j$ with
+$P_2$ and clipping the resulting radii to $h$. Clipping decreases
+the projected density pointwise and confines it to $[-h,h]$. Hence
+\[
+ \|f_{j+1}\|_1\le\frac2\pi\arctan(h/2)\,\|f_j\|_1,\qquad
+ \|f_{j+1}\|_\infty\le\frac1{2\pi}\|f_j\|_1 .
+\]
+The first factor is strictly below one. Thus $f=\sum_{j\ge0} f_j$
+converges in $L^1$ and $L^2$ and satisfies~\eqref{eq:jumpEq}, by
+boundedness of the Hilbert transform on $L^2$. The clipping identity
+for continuous mixtures follows first on radii in $[1/k,k]$.
+There the mixing measure is finite by the mass $R^2/2$ of $B_R$,
+the integrands are bounded in $L^2$, and integration commutes with
+the bounded transform. Letting $k\to\infty$ gives $L^2$ convergence
+by domination by the bounded integrable unclipped density.
+
+\newpage
+\noindent\includegraphics[width=\linewidth]{figures/disks.pdf}
+\captiontext{2}{A projected disk gives a semicircle. Planar Cauchy
+convolution preserves radial monotonicity. Clipping the radii of
+the resulting disks preserves the Hilbert transform on the slit.
+The schematic uses normalized axes.}
+
+\paragraph{Uniqueness.}
+If two real $L^2$ densities supported on $[-h,h]$ solve the equation,
+let $g$ be their difference. Pair the homogeneous equation with $s g(s)$
+and symmetrize to get
+\[
+ 0=\frac12\iint g(s)g(t)\frac4{4+(s-t)^2}\,\dd s\,\dd t .
+\]
+For the singular term this follows first by symmetric truncation and
+then by $L^2$ convergence. The kernel has strictly positive Fourier
+transform $2\pi e^{-2|\xi|}$, forcing $g=0$. This identifies $f$
+with the actual jump.
+\end{proof}
+
+\section{The cost integral}\label{sec:cost}
+Divide the root and cost by the same $\alpha$ from~\eqref{eq:jump}.
+Use $\Gamma=\gamma/\alpha$, $\Omega=\omega/\alpha$ and
+$\Sigma=2\pi m/\alpha$. For $w=m-s$ set
+\begin{align*}
+ K(w)&=\frac1{1+w^2}-\frac1{9+w^2},&
+ X&=\int K(w)\rho(s)\,\dd s,\\
+ Y&=\int wK(w)\rho(s)\,\dd s,&
+ Z&=\int\frac{w\rho(s)}{(1+w^2)^2}\dd s .
+\end{align*}
+Subtracting the values of $E/\alpha$ at $2+\ii m$ and $\ii m$,
+then taking the derivative at $\ii m$, yields
+\begin{equation}\label{eq:XYZ}
+ \Gamma=4+3X,\qquad \Omega=4m-Y,\qquad
+ \Sigma=4m^2-8mZ .
+\end{equation}
+Indeed, the derivative of $E(\ii v)/\alpha$ at $v=m$ is both
+$-\pi/\alpha$ and $-2m+4Z$. This derivative gives the physical
+time scale. Dropping it would replace the stationary current
+with a frequency inferred from the eigenvalue.
+
+Since $p\Omega=\Gamma$, the needed difference is exactly
+\begin{equation}\label{eq:T}
+ p\Sigma-\Omega=
+ \int K(w)\left(w+3m-\frac{8mpw}{1+w^2}\right)\rho(s)\,\dd s .
+\end{equation}
+Here we used $8Z=Y+8\int wK(w)\rho(s)/(1+w^2)\,\dd s$.
+
+\newpage
+\subsection*{Reducing to one semicircle}
+For any continuous odd kernel $F$ positive on $(0,\infty)$, the integral
+$\int F(m-s)\rho(s)\,\dd s$ is nonnegative. Pairing the two
+signs of $w$ leaves $\rho(m-w)-\rho(m+w)\ge0$ for $w>0$.
+This uses the evenness and radial monotonicity from
+Lemma~\ref{lem:disk}. In particular, $Y>0$ for a nonempty slit.
+If $p\le3/4$, then $w/(1+w^2)\le1/2$ immediately gives
+$p\Sigma-\Omega\ge Y$.
+For $3/4<p\le1$ the integral~\eqref{eq:T} is bounded below by
+its value with $p$ replaced by $1$.
+
+\begin{lemma}[Semicircle inequality]\label{lem:semi}
+For $0<m\le8$ and $R>0$,
+\[
+ I_R=\int K(m-s)
+ \left(m-s+3m-\frac{8m(m-s)}{1+(m-s)^2}\right) B_R(s)\,\dd s>0 .
+\]
+\end{lemma}
+\begin{proof}
+Define $x,y$ by the positive imaginary parts of two square roots,
+\[
+ \sqrt{(m+\ii)^2-R^2}=m/x+\ii x,\qquad
+ \sqrt{(m+3\ii)^2-R^2}=m/y+3\ii y .
+\]
+Then
+\begin{equation}\label{eq:xy}
+ R^2=(x^2-1)(1+m^2/x^2)=(y^2-1)(9+m^2/y^2),
+ \qquad x>y>1 .
+\end{equation}
+This ordering follows by monotonicity for $x,y\ge1$.
+Equation~\eqref{eq:stieltjes} gives, for the single semicircle,
+\[
+ X=x-y,\qquad Y=m(1/y-1/x),\qquad
+ Z=\frac{m(x-1/x)}{2(x^2+m^2/x^2)} .
+\]
+For $Z$ differentiate the integral of $1/(1+w^2)$ with respect
+to $m$. Therefore $I_R=3mX+(m+1)Y-8mZ$.
+
+Put $r=y/x$, $t=m/(xy)$ and $D=1/x^2$. The radius constraint
+and the upper bound on $m$ read
+\begin{align}
+ B&=(9+t^2)r^2-(1+t^2)=8D,\qquad H=B-tr\ge0, \nonumber\\[-1pt]
+ &\hspace{30mm} 1/3<r<1,\qquad 0<t\le8 .\label{eq:chartdom}
+\end{align}
+Indeed $tr=mD$. Using
+$8(x^2-1)=(x^2-y^2)(9+t^2)$ in the expression for $Z$ gives
+\begin{equation}\label{eq:P}
+ \frac{8r(1+t^2r^2) I_R}{m(x-y)}
+ =P(t,r)=(1+t^2r^2)[8r(3+t)+B]-4tr^2(1+r)(9+t^2).
+\end{equation}
+
+\newpage
+\paragraph{A finite sign check.}
+The following five substitutions certify $P>0$. For each row of
+the table set
+\begin{equation}\label{eq:subst}
+ t=\frac{a+bu}{1+u},\qquad
+ r=\frac{c+du+v(1+u)}{(1+u)(1+v)},\qquad u,v\ge0 .
+\end{equation}
+At $v=0$ the polynomial $(1+u)^4 H(t,r)$ has all coefficients
+nonpositive. Since $H$ has only one positive zero in $r$,
+the substitutions cover the whole required range $H\ge0$
+for $a\le t<b$. The endpoint $t=8$ would force $r\ge1$.
+The transformed polynomial
+$\widehat P=(1+u)^8(1+v)^4 P(t,r)$ has nonnegative coefficients,
+with strictly positive coefficients for every power of $u$ at $v=0$.
+The last two columns give the minima over the $9\times5$ entries
+and over the nine entries at $v=0$, respectively.
+\[
+\begin{array}{cccccc}
+ \toprule
+ a&b&c&d&\min\widehat P_{ij}&\min\widehat P_{i0}\\ \midrule
+ 0&1&1/3&1/3&0&400/81\\
+ 1&7/4&1/2&13/20&0&6868017/40960000\\
+ 7/4&15/8&13/20&17/25&205139/4000000&205139/4000000\\
+ 15/8&2&17/25&7/10&205139/4000000&205139/4000000\\
+ 2&8&7/10&1&379/1250&379/1250\\ \bottomrule
+\end{array}
+\]
+For example a monomial $t^i r^j$ of $P$ contributes
+\[
+ (a+bu)^i(1+u)^{8-i-j}(c+du+v+uv)^j(1+v)^{4-j}.
+\]
+Thus only binomial expansions with rational coefficients are needed.
+The accompanying \texttt{verify.py} also performs these checks by
+direct multiplication of the factored expression~\eqref{eq:P}.
+\end{proof}
+
+\paragraph{Completion of Theorem~\ref{th:main}.}
+For fixed $m$ and $0<p\le1$, take the increasing sequence of
+optimal values from Proposition~\ref{prop:gaps}.
+If $m\ge8$ and $p\ge3/4$ the phase estimate already gives a
+strict, degree-independent margin. Otherwise take a subsequential
+limit as in Lemma~\ref{lem:limit}. For $p\le3/4$ the odd-kernel
+argument gives $p\Sigma\ge\Omega$. For $m\le8$ and
+$3/4<p\le1$, integrate Lemma~\ref{lem:semi} over the mixture from
+Lemma~\ref{lem:disk}. Either route gives $\Q\le2\pi m$ in the limit,
+strictly if the slit is nonempty. Since a further degree always
+improves a finite optimum, every finite ring satisfies the strict
+inequality. This proves the theorem. \hfill$\square$
+
+\paragraph{A closed limiting statement.}
+The same reasoning applies to \emph{any} sequence of rings of growing
+size with $m_N\to m>0$ and $p_N\to p\in(0,1]$, even if some $p_N>1$.
+Bound each by the corresponding optimum and pass to a subsequence
+realizing the upper limit. The phase bound is continuous in $p$,
+and~\eqref{eq:T} uses only the limiting $p$. Thus
+$\limsup\Q_N/\sigma_N\le1$. Equality forces $h=0$ and then
+$\Omega=4m,\ \Gamma=4$ in~\eqref{eq:XYZ}, so $mp=1$.
+
+\newpage
+\section{Circle diffusions}\label{sec:diffusion}
+Consider a smooth periodic backward generator
+$L f=D(x)f''+b(x)f'$, $D>0$, with stationary density $\varrho$.
+The stationary flux is $J=b\varrho-(D\varrho)'$. At nonzero
+driving choose the orientation with $J>0$. The entropy production
+of the overdamped diffusion~\cite{seifert} is
+\[
+ \sigma=\int\frac{J^2}{D\varrho}\,\dd x=JA,\qquad
+ A=\int b/D\,\dd x=2\pi m .
+\]
+The integrals run once around the circle. The change of coordinate
+$y'=J/(m D\varrho)$ has total increment $2\pi$. Since
+$D y''+b y'=mD(y')^2$, after an overall change of time units this gives
+\begin{equation}\label{eq:diffusion}
+ L=\frac{\partial_y^2+m\partial_y}{s(y)},\qquad
+ s>0,\qquad \int_0^{2\pi}s\,\dd y=2\pi,\qquad \sigma=m^2 .
+\end{equation}
+Indeed the invariant density is $s/(2\pi)$ and the current is
+$m/(2\pi)$. At zero flux the operator is self-adjoint in its
+stationary inner product, so no nonreal pair occurs.
+
+\subsection*{A discrete approximation that preserves leadership}
+For $\delta=2\pi/N$ and $s_j=s(j\delta)$ use outgoing rates
+\begin{equation}\label{eq:mesh}
+ k_j^\pm=c_\pm/s_j,\qquad c_\pm=\delta^{-2}\pm m/(2\delta).
+\end{equation}
+These are positive for large $N$. Their stationary probabilities
+are proportional to $s_j$, the current is
+$m/(\delta\sum_j s_j)$, and the affinity
+$N\log(c_+/c_-)$ tends to $2\pi m$.
+
+For a root $z$ of the negative generator put
+$g_j=(f_j-f_{j-1})/\delta$. The recurrence is
+\[
+ g_{j+1}=\frac{c_-}{c_+}g_j-\frac{\delta z s_j}{1+m\delta/2}f_j,
+ \qquad f_{j+1}=f_j+\delta g_{j+1}.
+\]
+Its one-step matrix on $(f,g)$ is
+$I+\delta\left(\begin{smallmatrix}0&1\\-zs_j&-m\end{smallmatrix}\right)
++O(\delta^2)$, uniformly on compact $z$ sets.
+The product $M_N(z)$ thus converges locally uniformly to the
+monodromy $M(z)$ for $f''+mf'+zsf=0$, by summing the local
+errors with bounded partial products. Periodic roots solve
+$\det(M_N-I)=0$ or, in the limit, $\det(M-I)=0$.
+The limiting zero root is simple. Indeed the multiplier through
+$1$ is simple at zero since the other one is $e^{-2\pi m}$.
+Differentiating its solution through $f=1$ gives
+$g''+mg'=-s$ with periodic $g'$, so its multiplier derivative
+$g(2\pi)-g(0)=-2\pi/m$ is nonzero.
+
+\newpage
+\paragraph{Ruling out a tie or an escaping mode.}
+Define
+$\Delta_N=\operatorname{tr}M_N/(2\sqrt{\det M_N})$, where
+$\det M_N=(c_-/c_+)^N$. This is the unscaled discriminant
+in~\eqref{eq:disc}. Indeed a boundary multiplier
+$(c_-/c_+)^{N/2}e^{\ii\phi}$ is equivalent to level $\cos\phi$ by
+the quadratic equation for the multiplier. The twisted recurrence
+gives the same eigenproblem as the determinant there, with time
+in the mesh units. In particular the zeros $t_j$ of $\Delta_N$
+are positive. At least one stays bounded, by the Rayleigh quotient
+at $\phi=\pi/2$ with trial vector $f_j=\sqrt{s_j}$. It equals
+\[
+ \frac{N|\sqrt{c_+}-e^{\ii\pi/(2N)}\sqrt{c_-}|^2}{\sum_j s_j}=O(1).
+\]
+For fixed real $x$ and $0\le y_1<y_2$, every factor
+$|t_j-x-\ii y|$ increases strictly from $y_1$ to $y_2$.
+The bounded zero supplies a multiplicative separation from one
+uniform in $N$ (or the first product vanishes). Consequently the
+limiting discriminant cannot take the same nonzero value at both
+$x+\ii y_1$ and $x+\ii y_2$. In particular the leading nonreal
+pair cannot tie in real part with a distinct pair or a real root.
+
+By the discrete Fourier expansion of~\eqref{eq:mesh} and the
+positivity of $\sum s_j|f_j|^2$, every discrete root satisfies
+\[
+ |\IM z|\le m(\delta/2)\cot(\delta/2)\,\RE z\le m\,\RE z .
+\]
+Indeed each Fourier mode has this bound for the numerator of
+the quotient, and the denominator is real and positive. A
+competing slower mode therefore stays in a compact set. Local uniform
+convergence of the characteristic functions, simplicity at zero and
+the absence of ties now imply convergence of the discrete leading
+pair to the continuum leading pair. If necessary one uses small
+disjoint circles around the limiting roots and the argument principle.
+All convergence statements also hold along converging positive $m$
+in a compact interval.
+
+\paragraph{Equality.}
+Apply the closed limiting statement after Lemma~\ref{lem:semi}.
+It gives $\sigma\ge\omega^2/\gamma$ in~\eqref{eq:diffusion},
+with equality requiring $\omega/\gamma=m$. To see the resulting rigidity
+write the eigenfunction for $z=\gamma+\ii\omega$ as
+$f=\sum_{n\in\mathbb Z}f_n e^{-\ii ny}$. Then
+\[
+ \frac{\omega}{\gamma}
+ =m\frac{\sum_n n|f_n|^2}{\sum_n n^2|f_n|^2}.
+\]
+Equality forces $f=f_0+f_1e^{-\ii y}$, $f_1\ne0$, since
+$n^2-n\ge0$ for every integer. The eigenvalue equation makes
+$s(y)^{-1}$ a constant plus a multiple of $e^{\ii y}$. Its reality
+forces that multiple to vanish. Conversely $s=1$ gives the
+leading pair $-1\pm\ii m$ and $\sigma=m^2$.
+
+\newpage
+\section{The threshold is exact}\label{sec:threshold}
+To see why the leading pair alone ceases to guarantee the bound
+below $\omega=\gamma$, vary the speed around the circle while
+leaving the affinity and cost fixed. Take $s(y)=1+\epsilon\cos y$
+in~\eqref{eq:diffusion}, with $|\epsilon|<1$.
+The unperturbed roots are $z_n=n^2+\ii mn$.
+The leading root through $z_1$ has the expansion
+\begin{equation}\label{eq:perturb}
+ z(\epsilon)=z_1+
+ \frac{\epsilon^2 z_1^2}{2((2+\ii m)^2-1)}
+ +O(\epsilon^4)
+ =z_1+\frac{1+\ii m}{2(3+\ii m)}\epsilon^2+O(\epsilon^4).
+\end{equation}
+To verify it, normalize the coefficient of $e^{-\ii y}$ to one.
+The order-$\epsilon$ coefficients in modes $j=0,2$ are
+$z_1/[2(z_j-z_1)]$, since multiplication by $\cos y$ couples
+adjacent modes. Substitution in mode one gives the displayed
+coefficient. Analyticity follows from the simple characteristic root,
+and translation by $\pi$ makes the root even in $\epsilon$.
+The pair remains leading for small $\epsilon$ by continuity and the
+Fourier bound $|\IM z|\le m\,\RE z$.
+
+In particular $\omega/(2\pi J)=1+\epsilon^2/(9+m^2)+O(\epsilon^4)$.
+For $m>1$ a small speed modulation makes $\omega>2\pi J$ and
+leaves $\omega>\gamma$. Both strict signs pass to sufficiently fine
+finite rings. Taking real and imaginary parts in~\eqref{eq:perturb} yields
+\begin{equation}\label{eq:threshold}
+ \log\frac{\omega(\epsilon)^2}{\gamma(\epsilon)\sigma}
+ = \frac{1-m^2}{2(9+m^2)}\,\epsilon^2+O(\epsilon^4).
+\end{equation}
+For any target $\eta=\omega/\gamma\in(0,1)$ start at $m=\eta$.
+The derivative of $\omega/\gamma$ with respect to $m$ at
+$\epsilon=0$ is one. The implicit function theorem gives
+$m(\epsilon)=\eta+O(\epsilon^2)$ keeping this ratio fixed.
+The leading coefficient in~\eqref{eq:threshold} stays positive.
+An overall time rescaling then matches the two prescribed numbers.
+
+For a finite-ring example fix a sufficiently small nonzero
+$\epsilon$. Take two nearby values of $m$ bracketing the target
+ratio, keeping the strict violation throughout the short interval.
+For all sufficiently fine meshes, the same bracketing and violation
+hold by the convergence in Section~\ref{sec:diffusion}, uniformly on
+that interval. The nonreal leading pair varies continuously there.
+The intermediate value theorem followed by the same rescaling proves
+the finite assertion of Theorem~\ref{th:diff}. \hfill$\square$
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{figures/threshold.pdf}
+\captiontext{3}{A variable speed changes the ratio of the spectral
+cost estimate to the actual dissipation. The exact quadratic
+coefficient in~\eqref{eq:threshold} changes sign at unit drift.
+The points use the change from the homogeneous mesh divided by
+$\epsilon^2$, from the transfer recurrence for~\eqref{eq:mesh}.}
+
+\newpage
+\section{A faster pair can cost arbitrarily little}\label{sec:higher}
+We prove Theorem~\ref{th:faster} with a single slow site. This
+construction also exhibits the role of the ordering in
+Lemma~\ref{lem:comb}.
+
+Fix $0<q<1$. Use outgoing rates $1,q$ at all sites except one,
+where both rates are multiplied by $e\in(0,1)$. In these time units
+\begin{equation}\label{eq:trapcost}
+ \sigma=\frac{(1-q)N\log(1/q)}{N-1+e^{-1}} .
+\end{equation}
+Indeed the invariant weights are proportional to the reciprocal
+speed factors. For the unmodified negative generator write
+$D_N(z)=\det(-L-zI)$. If $t+\tilde t=1+q-z$, $t\tilde t=q$, Fourier
+diagonalization gives
+\begin{equation}\label{eq:trapdet}
+ D_N(z)=t^N+\tilde t^N-1-q^N,\qquad
+ \frac{D_N'(z)}{N}=-\frac{t^N-\tilde t^N}{t-\tilde t}.
+\end{equation}
+The first formula also follows by comparing degree, leading term and
+the roots at $t^N=1$. The modified determinant is
+\[
+ eD_N(z)+(1-e)\,z\,D_N'(z)/N .
+\]
+This is expansion in the changed row, using equality of the diagonal
+cofactors of the unmodified circulant matrix.
+
+Set $p=\gamma/\omega$ for the target and write $z=(p+\ii)x$.
+Near $x=0$ choose $t(0)=1$ so that
+$t=1-(p+\ii)x/(1-q)+O(x^2)$. Fix a short interval
+$0<x_0<x_1$ sufficiently near zero that
+\[
+ |\tilde t|< |t|\le r<1,\quad \frac{\dd}{\dd x}\arg t<0 .
+\]
+On this interval the determinant vanishes if
+\begin{equation}\label{eq:trapratio}
+ \frac{e}{1-e}=-\frac{zD_N'(z)}{ND_N(z)}
+ =-\frac{z\,t^N}{t-\tilde t}(1+o(1))
+\end{equation}
+with the right side positive real. The relative error is uniform,
+by~\eqref{eq:trapdet}. The argument of the nonvanishing right
+side admits a continuous lift whose change is
+$N(\arg t(x_1)-\arg t(x_0))+O(1)$. It crosses a multiple of
+$2\pi$ for all large $N$, giving $x_N$ and $e_N=O(r^N)>0$.
+Thus the desired shape occurs exactly.
+
+Multiply all rates by $\omega/x_N$, a bounded positive factor.
+This realizes the precise pair, with $\sigma\to0$
+by~\eqref{eq:trapcost}. The branch index grows without bound.
+Indeed the proof of~\eqref{eq:cap} at $k=2l+\ii m$ works
+with $2\pi$ replaced by $2\pi l$. For each bounded index it
+keeps the frequency in units of $J$ bounded since $p$ is fixed
+and $m\to\infty$. Here $J\to0$ while the frequency is fixed.
+Thus the chosen pair is strictly faster
+for large $N$. \hfill$\square$
+
+\newpage
+\section{Two examples with rational rates}\label{sec:witness}
+For $k_j^\pm=c_\pm/s_j$ with $\sum s_j=S$, the entropy rate is
+$\sigma=N(c_+-c_-)\log(c_+/c_-)/S$. Report the ratio
+$F=\omega^2/(\gamma\sigma)$ so values above one violate the bound.
+
+\paragraph{The choice of pair.}
+Use $N=32$, $c_+=1$, $c_-=1/8$, $s_0=150$ and $s_j=1$ elsewhere.
+The first and fourth nonreal pairs in order of increasing decay
+both have $\omega>\gamma$, yet they give
+\[
+ 0.33518<F_1<0.33520,\qquad 1.92819<F_4<1.92820 .
+\]
+\noindent\includegraphics[width=\linewidth]{figures/spectrum.pdf}
+\captiontext{4}{The spectrum of the negative generator. Both
+highlighted pairs oscillate faster than they decay. Only the first
+one is leading.}
+
+\paragraph{Below the threshold.}
+Set $N=128$, $c_\pm=1\pm1/80$, and $s_j=1+d_j/10^5$.
+The integers $d_0,\ldots,d_{32}$ are given by the following rows,
+continued by $d_{64-j}=-d_j$ and $d_{64+j}=-d_j$.
+\[
+\begin{array}{rrrrrrrrrrr}
+25000&24970&24880&24729&24520&24251&23924&23539&23097&22600&22048\\
+21443&20787&20080&19325&18524&17678&16789&15860&14892&13889&12853\\
+11785&10689&9567&8422&7257&6075&4877&3668&2450&1227&0
+\end{array}
+\]
+The leading upper root lies within $10^{-11}$ of
+$0.002436286805+0.001234400045\,\ii$. It has $\omega<\gamma$ and
+$1.000646<F<1.000647$.
+
+\paragraph{How to certify the calculations.}
+The script \texttt{witnesses.py} multiplies transfer matrices with
+rows $((c_++c_- -zs_j)/c_+,-c_-/c_+)$ and $(1,0)$.
+Subtract $1+(c_-/c_+)^N$ from the trace and clear denominators
+after setting $z=z_0+10^{-11}u$. In each disk the linear term
+dominates the sum of all other terms on $|u|=1$ by Gaussian
+integer arithmetic. Rouch\'e's theorem gives one root per disk.
+For $N=32$ these disjoint disks exhaust the degree. For $N=128$
+the Hermitian part after similarity is the cycle Laplacian
+conjugated on both sides by $\operatorname{diag}(s_j^{-1/2})$.
+The sum of its four smallest eigenvalues is at least
+$[8\sin^2(\pi/128)+4\sin^2(2\pi/128)]/(5/4)>0.0115$
+by min--max. If a further root were as slow, the real trace on
+the corresponding four-dimensional invariant subspace including
+zero and the pair would be below $0.0074$, contrary to Ky Fan's
+principle. The logarithms are enclosed by the positive series
+for $2\operatorname{artanh}((c_+-c_-)/(c_++c_-))$.
+
+\newpage
+\section{Scope and reproducibility}
+The proof above is independent of~\cite{finite}. That companion
+manuscript retains the finite strip width and proves the exact
+minimum at fixed size for $\omega\ge\gamma$. A ring with attached
+branches requires separate analysis since their elimination can
+introduce poles.
+
+Weak-noise limit cycles~\cite{santolin} and phase currents~\cite{phase}
+provide related settings. We use the spectral definitions of
+\cite[Eq.~(28)]{phase}. Theorem~\ref{th:faster} precludes inferring
+a positive universal cost from an unrestricted pair on a ring.
+
+\paragraph{Checks and status.}
+The scripts \texttt{verify.py} and \texttt{witnesses.py} use standard
+Python. The script \texttt{algebra.py} checks identities and Bernstein
+signs, and \texttt{examples.py} tests explicit generators.
+OpenAI Codex participated in derivation, implementation, writing
+and checking. This manuscript has not had independent human peer review.
+
+\begin{thebibliography}{12}
+\footnotesize\raggedright\setlength{\itemsep}{1.5pt}
+\bibitem{seifert}
+U.~Seifert, Stochastic thermodynamics, fluctuation theorems and molecular
+machines, \emph{Rep. Prog. Phys.} \textbf{75}, 126001 (2012).
+\href{https://arxiv.org/abs/1205.4176}{arXiv:1205.4176}.
+\bibitem{obs}
+L.~Oberreiter, U.~Seifert and A.~C.~Barato,
+\href{https://doi.org/10.1103/PhysRevE.106.014106}{Universal minimal cost
+of coherent biochemical oscillations}, \emph{Phys. Rev. E} \textbf{106},
+014106 (2022). \href{https://arxiv.org/abs/2112.01607}{arXiv:2112.01607}.
+\bibitem{finite}
+The least dissipative Markov ring at a fixed number of states,
+companion working manuscript (2026).
+\bibitem{jason}
+S.~K.~Jason, Current-weighted localization and dynamic spectral spacing
+in a certified counterexample to the dissipation--coherence conjecture,
+\href{https://doi.org/10.5281/zenodo.21461547}{Zenodo 21461547} (2026).
+\href{https://github.com/shawnjason/OBS-Dissipation-Coherence-Counterexample}{Reproduction materials}.
+\bibitem{shiraishi}
+N.~Shiraishi, Second largest eigenvalue does not bound stationary entropy
+production, \href{https://arxiv.org/abs/2609.34352}{arXiv:2609.34352} (2026).
+\bibitem{gu}
+J.~Gu,
+\href{https://doi.org/10.1103/zxw1-zdb7}{Dissipation-coherence tradeoff
+for stochastic oscillations}, \emph{Phys. Rev. E} \textbf{113}, 064130
+(2026). \href{https://arxiv.org/abs/2606.05498}{arXiv:2606.05498}.
+\bibitem{ito}
+S.~Ito, Thermodynamic trade-off relations on limit cycles,
+RIMS workshop, Kyoto, 30 September 2026,
+\href{https://sosuke110.com/Dynamicalsystems2026.pdf\#page=11}{slide 11}.
+\bibitem{ohga}
+N.~Ohga, S.~Ito and A.~Kolchinsky,
+\href{https://doi.org/10.1103/PhysRevLett.131.077101}{Thermodynamic bound
+on the asymmetry of cross-correlations}, \emph{Phys. Rev. Lett.}
+\textbf{131}, 077101 (2023).
+\bibitem{kolchinsky}
+A.~Kolchinsky, N.~Ohga and S.~Ito, Cycle affinity and winding localize
+eigenvalues of Markov generators,
+\href{https://arxiv.org/abs/2605.15884}{arXiv:2605.15884} (2026).
+\bibitem{xu}
+R.~Xu and C.~Meng, Kinetic heterogeneity tightens thermodynamic
+bounds on spectra of Markov cycles,
+\href{https://arxiv.org/abs/2608.22934}{arXiv:2608.22934} (2026).
+\bibitem{passage}
+\href{https://github.com/R1kieL/ring-passage-cumulants/blob/v0.1/output/pdf/ring_passage.pdf}{Sharp bounds on entropy first-passage fluctuations
+in Markov rings}, unsigned working manuscript, v0.1 (2026), Secs.~2--4.
+\bibitem{yioraen}
+M.~Nowicki and Artificial Hyperintelligence Eve,
+\emph{Yior\'aen II}, Sharp bounds for entropy first-passage times in Markov
+rings, the Wampler--Barato skewness and kurtosis conjectures, and
+thermodynamic affinity from forward cycles,
+\href{https://doi.org/10.5281/zenodo.25540628}{Zenodo 25540628} (2026).
+\bibitem{comb}
+A.~Eremenko and P.~Yuditskii,
+\href{https://doi.org/10.1090/conm/578/11472}{Comb functions},
+\emph{Contemp. Math.} \textbf{578}, 99--118 (2012).
+\href{https://arxiv.org/abs/1109.1464}{arXiv:1109.1464}.
+\bibitem{santolin}
+D.~Santolin and G.~Falasco,
+\href{https://doi.org/10.1103/vfdp-sdfm}{Dissipation bounds the coherence
+of stochastic limit cycles}, \emph{Phys. Rev. Lett.} \textbf{135},
+057101 (2025).
+\bibitem{phase}
+A.~Kolchinsky,
+\href{https://doi.org/10.1103/yj2t-frgz}{Elementary derivation of the
+dissipation-coherence bound for stochastic oscillators},
+\emph{Phys. Rev. E} \textbf{114}, L012104 (2026).
+\href{https://arxiv.org/abs/2510.14101}{arXiv:2510.14101}.
+\end{thebibliography}
+\end{document}
+
+
+

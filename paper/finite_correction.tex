@@ -1,0 +1,198 @@
+\newpage
+\section{The first correction at finite size}\label{bk:correction}
+Here we use the single open gap of the exact optimizer to sharpen
+Theorem~\ref{bk:transition}. Resume the notation of
+\eqref{bk:scales} with $\gamma=1$. Set
+\[
+ \chi_1=2R-2R^2+\tfrac23 K^2,\qquad \chi_2=-2(R^2-K^2),
+ \qquad R=K\coth(K\alpha).
+\]
+\begin{proposition}\label{bk:corr}
+Uniformly for bounded $K>0$ and $\alpha$ in a compact subinterval
+of $(0,\infty)$, the least cost at this affinity satisfies
+\begin{equation}\label{bk:second}
+ \frac{\sigma_{\min}}{P^2e^{-P}}
+  =\Psi_K(\alpha)\left[
+    1+\frac{\chi_1}P+\frac{\chi_2\log P}{P^2}+O(P^{-2})\right].
+\end{equation}
+For free affinity the same formula for $D_N(p)$ holds with all
+coefficients evaluated at $\alpha_K$ from \eqref{bk:X}.
+\end{proposition}
+
+\paragraph{Moment estimates.}
+Choose a minimizing polynomial at fixed affinity as in
+Theorem~\ref{th:scalar}. It has only the first gap possibly open.
+Put $B_n=\sum_{j\ge2} b_j^n$. Since $a=\alpha P^2/2$, the
+estimate of Theorem~\ref{bk:transition} and \eqref{bk:loss} give
+$\Lambda=R+O(P^{-1})$. The proof of \eqref{bk:lb} already gives
+$2R-O(P^{-1})\le B_2\le2\Lambda$. We deduce
+\begin{equation}\label{bk:prep}
+ B_1=P+1-2R+O(P^{-1}),\qquad
+ B_2=2R+O(P^{-1}),\qquad B_3=O(P^{-1}).
+\end{equation}
+Indeed $l'(b)-b\ge b^2$ for $0\le b\le1$, $p\ge1$. Clearing
+the positive denominator gives an affine expression in $p^{-2}$
+with endpoint values $b^2(1+b-b^2)$ and
+$b(1-b)(1+2b+2b^2)$. Thus
+$B_3\le3(\Lambda-B_2/2)$ and $b_2=o(1)$.
+Expanding $p\theta_j=b_j+b_j^2+O(b_j^3)$ for $j\ge2$ in
+\eqref{eq:angles} proves the first estimate.
+
+We will use \eqref{bk:moment} at $s=1,2,3$. Uniformly at these
+three points,
+\begin{align}
+ f&=a+(1+s)P+O(1),\qquad
+ S_1=P+1-2R-2sR+1/s+O(P^{-1}),\notag\\
+ \lambda&=\frac{2R}{P^2}
+    -\frac{4(R^2-K^2)(1+s)}{P^3}+O(P^{-4}).
+ \label{bk:expand}
+\end{align}
+Use \eqref{bk:prep} in the product and in $S_1$, then Taylor
+expand $\coth(f/N)/N$ at $f=a$. Its derivative is
+$N^{-2}-\lambda^2$ and its second derivative is $O(P^{-6})$.
+
+\newpage
+\subsection*{The contribution of the first gap}
+Let $\dd\mu_s=2\,\dd x/(x+s)^3$ for $x>0$. We claim
+\begin{equation}\label{bk:gapterm}
+ \frac{Nh''(-s)}{\sinh(f/N)\coth f}
+ =\frac1{s^2}-\frac{4R}{sP}
+     -\frac{4(R^2-K^2)\log P}{P^2}+O(P^{-2}).
+\end{equation}
+By \eqref{bk:pick} it suffices to integrate
+\[
+ Y(x)=\frac{\IM h(x+\ii0)}{\sin(\pi/N)\sinh(f/N)}
+\]
+against $\mu_s$, since the missing factor
+$N\sin(\pi/N)/(\pi\coth f)$ is $1+O(P^{-4})$.
+On $[x_1,x_N]$, with $x_j=1/b_j$ and
+$u(x)=\arcosh\max\{1,|\Delta(x)|\}$, we have
+$Y=\sinh(u/N)/\sinh(f/N)$ by the single-gap property.
+Outside the first gap $Y=0$.
+
+On the first gap $x_1<x<x_2$. Using $\log(1-v)\le-v-v^2/2$
+for $0\le v<1$ gives
+\begin{align*}
+ u-f &\le \log(2x/s)+
+   \sum_{j\ge2}\big[\log(1-b_jx)-\log(1+s b_j)\big]\\
+ &\le -(P-C)(x+s)-B_2x^2/2=:-d(x)
+\end{align*}
+with a fixed constant $C$ by \eqref{bk:prep}. In particular
+$Y\le1$. Choose $c>0$ small enough that $cP<x_N$ and
+$0\le d\le f$ on $[0,cP]$. On $[x_1,cP]$ we have $u\le f-d$
+even on the bands. Define
+\[
+ Q(d)=\frac{\sinh((f-d)/N)}{\sinh(f/N)}-1+\lambda d .
+\]
+This remainder is increasing for $0\le d\le f$. Thus
+\begin{equation}\label{bk:sandwich}
+ 1+\lambda(u-f)+Q(d)\ \le\ Y\ \le\ 1-\lambda d+Q(d).
+\end{equation}
+The omitted intervals have total $\mu_s$ mass $O(P^{-2})$.
+
+Over $[x_1,cP]$, direct integration gives
+\[
+ \int d\,\dd\mu_s=2P/s+B_2\log P+O(1),\qquad
+ \int Q(d)\,\dd\mu_s=4K^2\frac{\log P}{P^2}+O(P^{-2}).
+\]
+Indeed $Q(d)=d^2/(2N^2)+O(d^3/P^6)$ by Taylor's theorem.
+The third derivative has magnitude at most $\lambda/N^2$.
+Replacing $d^2$ by $P^2(x+s)^2$ costs $O(P^{-2})$ after
+division by $2N^2$ and integration, since the difference is
+$O(P(x+s)^3)$ and the interval has length $O(P)$.
+
+\newpage
+\subsection*{Controlling the logarithmic singularities}
+For the lower side of \eqref{bk:sandwich} use the inequality
+from the proof of \eqref{bk:recover},
+\[
+ f-u\le\log 2+\sum_j\log_+\frac{1+s b_j}{|1-b_j x|}.
+\]
+After $y=s/(x+s)$ the integral of each logarithm over
+$(0,\infty)$ is $s^{-2}I(r)$ with $r=s b_j/(1+s b_j)$ and
+\[
+ I(r)=2\int_0^1 y\log_+\frac{y}{|y-r|}\,\dd y
+     =2r+r^2\log(1/r)+O(r^2)\qquad (r\downarrow0).
+\]
+For $y<2r$ substitute $y=rt$ for a contribution $O(r^2)$.
+On the rest expand $-\log(1-r/y)$ through its quadratic term.
+The integrated remainder is $O(r^3\int_{2r}^1 y^{-2}\dd y)=O(r^2)$.
+Alternatively an antiderivative on the two pieces of $[r/2,1]$ is
+$y^2\log y-(y^2-r^2)\log|y-r|+ry$. This gives
+\[
+ I(r)=r-(1-r^2)\log(1-r)-r^2\log(r/2)-r^2/2,
+\]
+which is bounded throughout $(0,1)$.
+
+The first root therefore costs $O(1)$. For $j\ge2$ one obtains
+\[
+ s^{-2}I(r)=2b_j/s+b_j^2\log(1/b_j)+O(b_j^2)
+\]
+uniformly, since $b_2\to0$. Jensen's inequality with weights
+$b_j^2/B_2$ gives
+\[
+ \sum_{j\ge2} b_j^2\log(1/b_j)
+ \le B_2\log(B_1/B_2)=B_2\log P+O(1).
+\]
+This bound is independent of the number of very small roots.
+Consequently the integral of $f-u$ on $[x_1,cP]$ is at most
+$2P/s+B_2\log P+O(1)$, matching the integral of $d$ up to
+$O(1)$. Substituting these bounds in \eqref{bk:sandwich} gives
+\[
+ \int Y\,\dd\mu_s=\frac1{s^2}
+ -\lambda(2P/s+B_2\log P)
+ +4K^2\frac{\log P}{P^2}+O(P^{-2}).
+\]
+This proves \eqref{bk:gapterm} using \eqref{bk:prep} and
+\eqref{bk:expand}. The logarithmic term combines the quadratic
+term of the root logarithms with that of the hyperbolic sine.
+
+\newpage
+\subsection*{Recovering the moments and minimizing}
+Equations \eqref{bk:moment}, \eqref{bk:expand} and
+\eqref{bk:gapterm} now yield, for $s=1,2,3$,
+\begin{align*}
+ M_s:=\sum_{j\ge2}\frac{b_j^2}{(1+s b_j)^2}
+ &=2R+\frac{4R-12R^2+4K^2-(12R^2-4K^2)s}{P}\\
+ &\hspace{5mm}-4(R^2-K^2)\frac{\log P}{P^2}+O(P^{-2}).
+\end{align*}
+The $1/s^2$ cancels the first root up to an exponentially small
+error. In particular $M_1-2M_2+M_3=O(P^{-2})$.
+Each summand has second derivative $6b_j^4/(1+s b_j)^4$,
+bounded below by a fixed positive multiple of $b_j^4$ on
+$[1,3]$. Thus $B_4=O(P^{-2})$. Expanding once more gives
+\[
+ M_s=B_2-2sB_3+O(P^{-2}),\qquad
+ \Lambda=B_2/2+2B_3/3+O(P^{-2}),
+\]
+the latter by integrating the derivative of $l(b)$.
+Taking $B_2=2M_1-M_2+O(P^{-2})$ and
+$B_3=(M_1-M_2)/2+O(P^{-2})$ shows
+\[
+ \Lambda=R+\frac{\chi_1}P+\frac{\chi_2\log P}{P^2}+O(P^{-2}).
+\]
+Substitution into \eqref{bk:loss} proves \eqref{bk:second}.
+
+For the free minimum, \eqref{bk:compact} restricts $\alpha$ to a
+fixed compact interval. On such an interval
+$\Psi_K(\alpha)\ge\Phi(K)+c(\alpha-\alpha_K)^2$ for some $c>0$,
+uniformly in bounded $K$. This follows from the unique strict
+minimum, positive second derivative there by \eqref{bk:X}, and
+continuity through $K=0$. The two explicit corrections to
+$\Psi_K$ have derivatives $O(P^{-1})$ in $\alpha$.
+Completing the square bounds the possible extra
+decrease by $O(P^{-2})$, proving Proposition~\ref{bk:corr}.
+
+\paragraph{A smaller tolerance.}
+Passing to $K=0$ gives
+$D_\infty(p)/(P^2e^{-P})=1-2\log P/P^2+O(P^{-2})$.
+As $K\to0$, \eqref{bk:smallK} gives
+\[
+ D_N(p)/D_\infty(p)
+    =1+K^2/3+O(K^4+K^2/P+P^{-2}) .
+\]
+For tolerance relative to $D_\infty(p)$ the state-count
+equivalent at the end of Section~\ref{bk:upper} therefore holds
+whenever $\delta\to0$ and $P^2\delta\to\infty$.
+The file \texttt{finite\_correction.py} checks the coefficients.
+

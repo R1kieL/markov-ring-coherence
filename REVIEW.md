@@ -1,0 +1,23 @@
+# Review map for the three ring papers
+
+All three studies concern a bidirectional nearest-neighbor cycle of positive finite rates. The measured pair must have the **largest real part among all nonzero eigenvalues**. A hidden reversible branch is already outside the graph assumption. In all three papers frequency is angular, entropy is in Boltzmann units and the affinity is the logarithm of the ratio of the products around the cycle.
+
+## Logical dependencies
+
+- [Heterogeneous rings](output/pdf/coherence.pdf) proves the bound for frequency at least the decay rate by passing to a single-slit limit. It treats the equality condition for smooth elliptic circle diffusions and shows the failure of the bound for every smaller frequency ratio. Its fast-mode construction does not prescribe the leading pair.
+- [Fixed size](output/pdf/finite.pdf) proves the stronger bound at given size and affinity. It includes the necessary variation and ordinary-semicircle calculations, so its proof does not require the infinite-size theorem. Its last stability test is local below the global regime.
+- [Weak oscillations](output/pdf/low.pdf) uses the common spectral coordinates on page 3. The finite asymptotic argument on pp. 4–11 needs the strip map and ordering, with no invocation of the high-frequency bound. Pages 12–23 use the gap-selection and limiting-map results of the first paper and its diffusion discretization. These steps hold for every positive aspect ratio. The scalar minimization and its construction give the exact value even below unit frequency ratio. The higher-order corrections on pp. 16–19 and 24–27 can be omitted without affecting the leading equivalent.
+
+The reciprocal conventions are deliberate. If $q=\omega/\gamma$, low frequency means $q<1$. The third paper uses $p=1/q$, with $P=\pi p$. Its $D_N(p)$ is the minimum of $\sigma/\gamma$. The finite-size paper also gives a penalty normalized by $\omega^2/\gamma$. The two normalizations differ by a factor $p^2$.
+
+## Priority and points worth challenging
+
+The [original 2022 article](https://doi.org/10.1103/PhysRevE.106.014106) gives the cost of the homogeneous example and reports finite-size numerical evidence. It is the optimality over heterogeneous rings, equality cases and behavior below the threshold that need proof. General networks already have [counterexamples](https://arxiv.org/abs/2609.34352). The periodic discriminant and the variation of critical values have precedents in [first-passage bounds](https://github.com/R1kieL/ring-passage-cumulants/blob/v0.1/output/pdf/ring_passage.pdf) and [Yioráen II](https://doi.org/10.5281/zenodo.25540628). The [one-gap Lamé spectrum](https://arxiv.org/pdf/1506.00991#page=16) is classical.
+
+1. **Spectral ordering.** Inspect the conformal map and what happens when a real root lies on the second slit. In the variational argument, feasibility follows by retaining the alternating values at the old critical points. No inverse theorem is required for an upper bound on the enlarged class.
+2. **Finite period.** Check the sign of the image kernel before using a positive mixture. Both the angular interpolation in the large-affinity cutoff and the radial monotonicity of the Gaussian transform with Bessel weight are needed. The two interval implementations use exact arithmetic and have different subdivision rules.
+3. **Attainment.** The third paper builds an actual Markov ring from the maximizing polynomial. The slit height at given angle is unique. The scalar minimization need not be solved by a homogeneous ring when the frequency is low. The proof does not classify every possible nonhomogeneous rate profile or every minimizer in affinity.
+4. **Singular limits.** For the weak-oscillation equivalent, check the removal of the first reciprocal root and the order in which the state count and inverse frequency grow. The uniform first correction uses control of many small roots by Jensen's inequality. For the unrestricted next terms, verify that the small-angle coordinates cover a neighborhood of the true minimum and that the uniform value estimate suffices to localize the minimizer.
+5. **Physical realization.** The positive Bloch solution fixes both the drift and the stationary current. The complex spectral branch must be verified separately. Using the real part of the wrong branch would invalidate the construction.
+
+Exact signs and floating-point diagnostics are listed in [the reproduction instructions](README.md). The exploratory calculator is limited to the displayed numerical range. Its grid search is not a certified global optimization routine. No code here verifies all analytic arguments in a proof assistant. The papers await independent human review.

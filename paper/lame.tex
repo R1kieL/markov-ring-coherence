@@ -1,0 +1,201 @@
+\newpage
+\section{The limit over all sizes}\label{sec:limit}
+We first identify the limiting optimization, postponing the
+physical attainment to the next section.
+For $a_N'\to a>0$, $p_N'\to p>0$ along feasible pairs with
+$N\to\infty$, the limiting-map lemma of \cite{ring} applies to
+the finite polynomial maximizers. On a subsequence it yields a
+finite height $h\ge0$ and \eqref{eq:map} for $N=\infty$, with
+the normalized roots tending to $E_{\infty,h}(2+\ii a/\pi)$ in
+$\HH$. We recall why the degree does not enter this compactness
+statement. From \eqref{eq:prod} the normalized polynomials
+satisfy $|\Delta(v)|\le\cosh(a_N')e^{|v|}$. The roots stay
+bounded by the phase estimate and away from zero by the prescribed
+derivative. The path crossing the slit gives a uniform height bound.
+Normal families in the varying slit domains give inverse limits,
+with the derivative at zero fixed by reflection. These arguments
+only use positive finite limiting $a,p$.
+
+The lower limit on $a$ is $\pi/p$ by taking $N\to\infty$.
+For any $a\ge\pi/p$ take $a_N'=\max(a,a_N)$, $p_N'=p$.
+This proves existence of a limiting height for the prescribed
+angle. It is unique by \eqref{eq:pick}, so the normalized roots
+converge along the entire sequence. The same reasoning gives
+convergence for every feasible sequence tending to these parameters.
+At $a=\pi/p$ the limiting map with height zero is
+\[
+ E_{\infty,0}(q)=\frac{\pi^2}{2a}
+                 [q^2+(a/\pi)^2] .
+\]
+Its aspect ratio is indeed $\pi/a$.
+
+To pass to the minima, compare at any fixed $a$ with the sequence
+just constructed. In the other direction take a subsequence of
+the finite minimizing affinities. These are bounded by the
+uniform phase estimate and the fixed cost of any one feasible
+ring. Extract a limit and use the previous convergence. This
+proves \eqref{eq:min} including attainment of its scalar minimum.
+Every finite ring lies strictly above the unrestricted value by
+the strict improvement on adding a state.
+
+\paragraph{Lower bound for smooth diffusions.}
+For a smooth periodic backward operator
+$\mathcal L=D(x)\partial_x^2+b(x)\partial_x$, $D>0$, let
+$\rho$ be its invariant density. Its stationary current is
+$J=b\rho-(D\rho)'$, affinity $A=\int b/D$ and entropy
+production rate $\sigma=AJ$ in the overdamped model
+\cite{seifert}. A nonreal pair precludes zero current. Reverse
+the orientation if necessary. The stationary-coordinate
+discretization of \cite[section on circle diffusions]{ring}
+gives positive rings whose affinity, current and leading pair
+converge to those of the diffusion after restoring the original time unit. The convergence proof uses
+the whole low-lying spectrum, including the exclusion of an
+escaping competing mode. Applying the finite fixed-affinity
+bound along this sequence proves the corresponding lower bound
+for every such diffusion, for arbitrary $p>0$.
+
+\newpage
+\section{A diffusion attaining the bound}\label{sec:lame}
+The optimizers at infinite size can be represented without
+taking a physical limit of the finite generators. We use the
+one-gap Lam\'e potential, in elementary quadrature coordinates.
+The periodic potential and its two bands are classical
+\cite[Sec.~5.2]{lame}. We include the spectral calculation in
+order to match the current and the correct complex branch.
+
+Fix $0<b<1$. Put $P(v)=v(v-b)(v-1)$ and let $r$ be the periodic
+oscillation from $b$ to $1$ and back satisfying
+\[
+ (r')^2=-4P(r),\quad r''=-2P'(r),\quad
+ L=\int_b^1\frac{\dd s}{\sqrt{-P(s)}},\qquad
+ C=\int_0^L r(x)\dd x .
+\]
+For example start at $r(0)=b$ with zero velocity and use the
+second equation. The simple roots ensure finite turning times
+and smooth reflection. Let $\bar r=C/L\in(b,1)$.
+The Schr\"odinger operator
+\[
+ H=-\partial_x^2+1+b-2r(x)
+\]
+has solutions of $Hu=v u$, for $v\in\HH$, given by
+\begin{equation}\label{eq:bloch}
+ u_\pm(x)=\sqrt{v-r(x)}
+  \exp\left(\pm\ii\sqrt{P(v)}\int_0^x\frac{\dd t}{v-r(t)}\right).
+\end{equation}
+Take the product of the three square roots with arguments in
+$(0,\pi/2)$ for $\sqrt{P}$. To check the equation put $F=v-r$.
+Then
+\[
+ (1+b-2r-v)F^2-\tfrac12 F F''+\tfrac14 F'^2=-P(v).
+\]
+Thus the half-trace of the period transfer matrix is $\cos K(v)$,
+where
+\begin{equation}\label{eq:momentum}
+ K(v)=\sqrt{P(v)}\int_0^L\frac{\dd x}{v-r(x)},\qquad
+ K'(v)=\frac{Lv-C}{2\sqrt{P(v)}} .
+\end{equation}
+For the derivative, use
+\[
+ P'(v)(v-r)-2P(v)=(v-r)^3-P'(r)(v-r)-2P(r).
+\]
+After division by $(v-r)^2$, the last two terms give
+$\tfrac12 [r'/(v-r)]'$, whose integral over a period vanishes.
+The two solutions in \eqref{eq:bloch} have nonzero Wronskian
+for nonreal $v$ and the half-trace identity extends to the real
+axis by continuity.
+
+\newpage
+\subsection*{The slit and its height}
+The boundary values are
+\[
+ K(0)=0,\qquad K(b)=K(1)=\pi,\qquad
+ K(v)=L\sqrt v+O(|v|^{-1/2})\quad (|v|\to\infty).
+\]
+For instance near a minimum of $r$ the expansion is
+$r=b+b(1-b)x^2+O(x^4)$. Approaching $b$ from below, the integral
+in \eqref{eq:momentum} is asymptotic to
+$-\pi/\sqrt{b(1-b)(b-v)}$ and $\sqrt{P(v)}$ is negative.
+The maximum has $r=1-(1-b)x^2+O(x^4)$ after translation, giving
+the other value from above. The integrable square-root singularities
+of $K'$ give the same limits from $\HH$.
+
+For $v\in\HH$ write $\theta_s=\arg(v-s)$. Since
+$\theta_0<\theta_b<\theta_{\bar r}<\theta_1$,
+\[
+ -\pi/2<\arg K'=\theta_{\bar r}-
+             (\theta_0+\theta_b+\theta_1)/2<\pi/2 .
+\]
+In particular $\RE K'>0$. On each horizontal line $\RE K$ increases
+strictly from zero to infinity. At fixed real part of $K$ its
+imaginary part increases with $\IM v$ at rate $|K'|^2/\RE K'$,
+tending to infinity. The boundary of $K/\pi$ traces the positive
+imaginary and real axes and both banks of a single slit at one.
+On the gap $(b,1)$ it ascends until $v=\bar r$ and then descends by
+\eqref{eq:momentum}. The images of the adjacent upper half-disks
+are on the left of the ascending bank and on the right of the
+descending bank. Thus the line $\RE K=\pi$ ends at the tip
+as $\IM v\downarrow0$. This proves that $K/\pi$ maps $\HH$
+conformally onto $\D_{\infty,h}$ with
+\begin{equation}\label{eq:height}
+ h=\frac1{2\pi}\int_{\bar r}^1
+          \frac{Ls-C}{\sqrt{s(s-b)(1-s)}}\,\dd s .
+\end{equation}
+
+Every positive height occurs. With
+$s=b+(1-b)\sin^2\theta$ we have
+\[
+ L=2\int_0^{\pi/2}\frac{\dd\theta}{\sqrt s},\qquad
+ C=2\int_0^{\pi/2}\sqrt{s}\,\dd\theta .
+\]
+As $b\uparrow1$ the gap vanishes and $h\to0$.
+As $b\downarrow0$, $L\to\infty$, $C\to2$, $\bar r\to0$,
+and even the part of \eqref{eq:height} on $[1/2,3/4]$ diverges.
+Continuity is immediate after the same substitution.
+The parameter is unique. Two maps with the same slit can differ
+in their inverse energy variables only by a positive affine map
+fixing infinity. Both have the lower edge zero and the upper
+edge of the gap one. The affine map is the identity, so their
+values of $b$ agree.
+
+\newpage
+\subsection*{From the Bloch multiplier to a probability current}
+Choose $d>0$ uniquely by $K(-d)=\ii a$. On this part of the real
+line $\sqrt{P(-d)}=-\ii W$ with $W=\sqrt{d(d+b)(d+1)}$.
+The strictly positive solution
+\[
+ Y(x)=\sqrt{r(x)+d}\exp\left(W\int_0^x\frac{\dd t}{r(t)+d}\right)
+\]
+has $Y(x+L)=e^aY(x)$ and $HY=-dY$. Therefore
+\begin{equation}\label{eq:physical}
+ \mathcal L f=f''+2(Y'/Y) f',\quad
+ \rho=\frac{r+d}{C+Ld},\quad J=\frac{2W}{C+Ld},\quad A=2a
+\end{equation}
+defines a smooth, unit-diffusivity process on a circle, with
+the displayed normalized stationary density, current and affinity.
+The current follows by cancellation in $2(Y'/Y)\rho-\rho'$.
+
+The similarity $-\mathcal L=Y^{-1}(H+d)Y$ turns the periodic
+eigenproblem into a multiplier-$e^a$ problem. Its energies satisfy
+$\cos K(v)=\cosh a$. Below zero the only solution is $-d$,
+the gap has negative discriminant and the bands have discriminant
+between minus one and one. In the upper half-plane the solutions
+come from $K=2j\pi+\ii a$, $j\ge1$. The real part of the inverse increases strictly
+along this line to the right of the slit since $\RE K'>0$,
+so the first solution has the smallest nonstationary real part.
+The scaled inverse
+\begin{equation}\label{eq:convert}
+ E_{\infty,h}(q)=\frac{K^{-1}(\pi q)+d}{J}
+\end{equation}
+has precisely the normalization \eqref{eq:map} since
+$K'(-d)=1/(\ii J)$. This realizes the required leading root
+in current-one units. Changing the time scale gives any desired
+$\gamma$ with that frequency ratio. At zero height use a constant
+drift and diffusion on a circle, equivalently the closed-gap
+quadratic map in Section~\ref{sec:limit}.
+
+This proves Theorems~\ref{th:scalar} and~\ref{th:exact}.
+In particular when $p>1$ there is a smooth optimizer with
+positive gap height. The zero-height allocation costs $p^{-2}$,
+which is strictly above the infimum by the low-coherence
+perturbation in \cite{ring}. We have not needed a classification
+of all diffusion coefficients that might attain the minimum.

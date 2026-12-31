@@ -1,0 +1,184 @@
+\newpage
+\section{A correction to the exponential law}\label{sec:correction}
+The diffusion construction gives a second way to inspect the
+weak-oscillation limit. It also explains why the leading cost
+formula works better than a first-order error estimate might suggest.
+
+\begin{proposition}[Next terms at unrestricted size]\label{th:next}
+Write $P=\pi p$. As $P\to\infty$,
+\begin{align}
+ \frac{D_\infty(p)}{P^2 e^{-P}}
+ &=1+\frac{11\pi^2/6-1-2\log P}{P^2}
+       +O\left(\frac{\log P}{P^3}\right),\label{eq:correction}\\
+ A_{\rm opt}
+ &=P^2-2P+\pi^2-4\log P+O\left(\frac{\log P}{P}\right).
+ \label{eq:aff-correction}
+\end{align}
+The second statement holds for every minimizing affinity in
+\eqref{eq:min} with $N=\infty$.
+\end{proposition}
+
+\subsection*{A phase integral with a positive weight}
+Here $P=\pi p$ again denotes the scaled inverse frequency.
+For $k=x+\ii y$ in the open first quadrant put $v=1+k^2$.
+Let $\rho$ be the arcsine probability measure on $(0,b)$ and define
+\[
+ t_s=\sqrt{1-s},\qquad
+ \rho(\dd s)=\frac{\dd s}{\pi\sqrt{s(b-s)}},\qquad
+ \nu(\dd s)=\frac{C-Ls}{2t_s}\rho(\dd s).
+\]
+Then $\nu$ is a probability measure and
+\begin{equation}\label{eq:arctan}
+ K(1+k^2)=\pi+Lk-2\int\arctan(k/t_s)\,\nu(\dd s).
+\end{equation}
+Indeed $\int\rho(\dd s)/(v-s)=1/\sqrt{v(v-b)}$ by the elementary
+arcsine integral. Differentiate \eqref{eq:arctan} and use
+\eqref{eq:momentum}, then match the value at $k=0$.
+For $k>0$ the arctangent takes the ordinary real value.
+Letting $k\to+\infty$ and comparing the constant terms gives total
+mass one. Positivity follows from $C/L>b$.
+
+This representation gives an elementary contraction for the
+upper spectral point. Solve for $k$ when $K=2\pi+\ii a$ by
+moving the arctangent term to the right in the equation for $Lk$.
+The rectangle $x\ge\pi/L$, $y\ge0$ maps into itself. The derivative
+has modulus at most $1/(Lx)\le1/\pi$ because
+$|k^2+t_s^2|^2-4x^2t_s^2=(x^2+y^2-t_s^2)^2$.
+This also supplies a stable evaluation for small $b$.
+
+\newpage
+\subsection*{Uniform reduction to two angles}
+We use the leading estimate of Theorem~\ref{bk:transition}.
+At any fixed $\alpha=2a/P^2$ in a compact subinterval of
+$(0,\infty)$, the infinite-size cost is $O(P^2e^{-P})$
+uniformly, by passage to $N=\infty$ at fixed $a,p$.
+Every minimizing $\alpha$ tends to one. Indeed any sequence of
+infinite-size minimizers can be approximated at the same affinities
+and $p$ by finite rings to arbitrary relative accuracy. For all
+large $p$ the homogeneous endpoint is strictly suboptimal, so this
+approximation is feasible. Theorem~\ref{th:slow} applies to the
+approximating sequence.
+
+Set $u=\sqrt{1+d}$, $k=x+\ii y$ at the upper point and
+$\xi=Lx$. Then \eqref{eq:arctan} gives
+\begin{align}
+ &\pi<\xi<2\pi,\qquad
+ H=Ly-a=\int\log\frac{|k+\ii t_s|}{|k-\ii t_s|}\,\nu(\dd s)
+          \in(0,\log(1+2L/\pi)),\notag\\
+ &B=Lu-a=\int\log\frac{(u+t_s)^2}{d+s}\,\nu(\dd s),
+ \qquad D=B-H=L(u-y).\label{eq:DH}
+\end{align}
+For the bottom value take $k\to\ii u$ from the right.
+The prescribed ratio gives $u^2-y^2+x^2=2pxy$, so $y<u$
+for large $p$ since $x\le2\pi/L\le2$. Thus
+\begin{equation}\label{eq:Dphase}
+ 0<D=\frac{2p\xi y-\xi^2/L}{u+y}<2P .
+\end{equation}
+The exact cost at this affinity is $2aJ/(2pxy)$.
+Since $C\le L$ and $u>y$, it is at least
+$a\sqrt{d(d+b)}/[\pi p(1+d)]$. The preceding upper bound gives
+$d=O(P e^{-P})$. Now \eqref{eq:DH}--\eqref{eq:Dphase} imply
+$L=a+O(P)$, using $L\le a+2P+\log(1+2L/\pi)$ first.
+The period integral gives $L=O(1+|\log b|)$ by comparison near
+$\theta=0$ with $(b+\theta^2)^{-1/2}$.
+Consequently $b\le e^{-cP^2}$ for some $c>0$.
+
+Because $B=O(P)$ and $B\ge-\log(d+b)$, also $b/d$ is
+superexponentially small. It follows that $B\ge P-O(\log P)$
+and $D\ge P-O(\log P)$. Hence $1-y\gtrsim P^{-1}$ and
+$x\asymp P^{-2}$. In particular $y<t_s$ uniformly. Taking
+real parts of \eqref{eq:arctan} gives
+\[
+ \xi=\pi+\int\left(\arctan\frac{x}{t_s-y}
+                   +\arctan\frac{x}{t_s+y}\right)\nu(\dd s).
+\]
+Thus $\xi=\pi+O(P^{-1})$, $D\sim P$ and $1-y\sim P/a$.
+
+\newpage
+Use $O_{\rm e}$ for any error bounded by $C e^{-cP}$ with positive
+constants, possibly changing from line to line. Polynomial factors
+are absorbed by decreasing $c$. The above estimates are uniform
+on compact $\alpha$ ranges. In particular $C=2+O_{\rm e}$ in
+the notation of the period integral, since
+$\sqrt{b+(1-b)\sin^2\theta}-\sin\theta\le\sqrt b$.
+Equation~\eqref{eq:DH} gives $B=\log(4/d)+O_{\rm e}$ and
+$J=4 e^{-B}(1+O_{\rm e})$. Introduce the angles
+\[
+ s=\arctan\frac{x}{1+y},\qquad
+ \epsilon=\arctan(\pi/P),\qquad r=\epsilon+s,\qquad
+ t=P^2s/\pi .
+\]
+The argument of $1+k^2=(1+\ii k)(1-\ii k)$ differs from
+that of $1+k^2+d$ by $O_{\rm e}$, since its modulus is of
+order $1/P$. Thus $\arctan(x/(1-y))=r+O_{\rm e}$.
+Write $X=\pi+r+s$. The phase formulas reduce to
+\begin{align}
+ \xi&=X+O_{\rm e},&
+ D&=X\cot r+O_{\rm e},&
+ H&=\log\frac{\sin r}{\sin s}+O_{\rm e},\notag\\
+ 2a&=A_P(t)+O_{\rm e},&
+ A_P(t)&=X(\cot s-\cot r)-2\log\frac{\sin r}{\sin s} .\label{eq:Aexact}
+\end{align}
+Here $t\sim1/\alpha$. To eliminate $x,y$ use
+$x=2\sin r\sin s/\sin(r+s)+O_{\rm e}$ and
+$y=\sin\epsilon/\sin(r+s)+O_{\rm e}$.
+The logarithm of the cost divided by $P^2e^{-P}$ becomes
+$G_P(t)+O_{\rm e}$, where
+\begin{equation}\label{eq:Gexact}
+ G_P(t)=\log\frac{A_P(t)}{P^2}-\log\cos\epsilon+
+       2\log\frac{\sin(r+s)}{\sin r}+P-X\cot r .
+\end{equation}
+
+Every $t$ in a fixed neighborhood of one occurs for all large $P$.
+For example vary $\alpha$ from $1/2$ to $2$. The angle-matched
+height is continuous by compactness and uniqueness in
+Section~\ref{sec:limit}. The parameter $b$ is continuous in the
+height and so are the spectral points. Now use $t\sim1/\alpha$
+at both endpoints. Conversely every exact minimizer has $t\to1$.
+This justifies optimizing \eqref{eq:Gexact} on a fixed small
+interval about one. In particular no differentiability of the
+exponentially small errors is needed.
+
+\newpage
+\subsection*{Minimization and the logarithmic term}
+Uniformly there, expansion of the elementary expressions yields
+\begin{align}
+ A_P(t)/P^2={}&t^{-1}+(t^{-1}-1)/P
+     +\frac{t+1+2\log(t/P)}{P^2}+O(P^{-3}),\label{eq:Aexp}\\
+ G_P(t)={}&t-1-\log t+\frac{1-t^2}{P}
+       +\frac{g(t)}{P^2}+O\left(\frac{\log P}{P^3}\right),
+ \label{eq:Gexp}\\
+ g(t)={}&t^3-\tfrac32t^2+2t-\tfrac12+
+          2t\log(t/P)+\pi^2(t+5/6).\notag
+\end{align}
+Both remainders admit the same bounds after one or two derivatives
+in $t$. For example write $\cot s$ as $s^{-1}(s\cot s)$ and
+$\cot r=(\cot s-\pi/P)/(1+(\pi/P)\cot s)$.
+After factoring the leading powers, the trigonometric functions
+are analytic in $1/P,t$ near $0,1$. The only separate logarithm
+comes from $\log(\sin r/\sin s)=\log(P/t)+O(1/P)$.
+Taylor expansion of the outer logarithm of $A_P/P^2$ now gives
+the stated uniform bounds.
+
+In particular $G_P''$ is bounded below by a positive constant.
+The unique local minimizer of $G_P$ has
+\[
+ t_*=1+\frac2P+\frac{4-\pi^2+2\log P}{P^2}
+              +O\left(\frac{\log P}{P^3}\right)
+\]
+by \eqref{eq:Gexp}. Since every nearby value occurs, the
+$G_P$ value at a true minimizing $t$ is within $O_{\rm e}$
+of $G_P(t_*)$. Strong convexity places $t$ itself within
+$O_{\rm e}$ of $t_*$. Substituting in \eqref{eq:Aexp} proves
+\eqref{eq:aff-correction}. In \eqref{eq:Gexp} the first-order term
+vanishes at one and optimizing the shift contributes $-2/P^2$.
+As $g(1)=1+11\pi^2/6-2\log P$, exponentiating proves
+\eqref{eq:correction}.\hfill$\square$
+
+\paragraph{Scope of the correction.}
+The calculation uses the infinite-size, fixed-affinity envelope
+before minimizing the affinity. A finite ring whose state count
+grows only as $p^2$ has a different leading coefficient, as
+Theorem~\ref{bk:transition} shows. At fixed $p$ the minimization
+\eqref{eq:min} remains exact even when $p$ is too small to use
+an asymptotic expansion.

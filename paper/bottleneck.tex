@@ -1,0 +1,388 @@
+\newpage
+\section{The cost of a weak oscillation}\label{bk:lower}
+We work directly with finite rings and set $\gamma=1$, so
+$z=1+\ii/p$. In these two sections use the dimensionless parameters
+\begin{equation}\label{bk:scales}
+ P=\pi p,\qquad K=\frac{P^2}{2N},\qquad
+ \alpha=\frac{2a}{P^2},\qquad R=K\coth(K\alpha).
+\end{equation}
+At $K=0$ read $R$ as $1/\alpha$. Let
+\[
+ \Psi_K(\alpha)=\alpha\exp(R-1),\qquad
+ \Phi(K)=\min_{\alpha>0}\Psi_K(\alpha).
+\]
+In particular $\Phi(0)=1$. We will prove the following refinement
+of Theorem~\ref{th:slow}.
+
+\begin{theorem}[State count and affinity]\label{bk:transition}
+For every fixed $K_0<\infty$, uniformly in $0<K\le K_0$,
+\begin{equation}\label{bk:rate}
+ \frac{D_N(p)}{P^2e^{-P}}=\Phi(K)+O_{K_0}(P^{-1}).
+\end{equation}
+If $\alpha$ is prescribed in a compact subinterval of $(0,\infty)$,
+the same formula holds for the infimum at that affinity with
+$\Psi_K(\alpha)$ in place of $\Phi(K)$, allowing the error
+constant to depend on this subinterval. One slow site suffices
+for both upper estimates. If $K\to\infty$, the left side of
+\eqref{bk:rate} tends to infinity.
+\end{theorem}
+
+\paragraph{A first estimate.}
+Order the $b_j$ in \eqref{eq:prod} decreasingly. We first
+show
+\begin{equation}\label{bk:rough}
+ 2a\ge 1/p,\qquad b_1\le 1+e^{2P},\qquad
+ \sum_{j\ge2}b_j=O(1+P).
+\end{equation}
+These already give $D_\infty(p)>0$ for every fixed $p>0$
+since $\sigma=2a\tanh(a)/\sum b_j$.
+For the affinity estimate let $Q_j$ be half the sum of the two
+stationary flows on edge $j$. For an eigenvector $v$ of the
+backward generator, put $d_j=v_{j+1}-v_j$. Taking the real and
+imaginary parts of the stationary inner product gives
+\[
+ \frac1p=\frac{J|\sum_j\IM(\overline v_j d_j)|}
+                   {\sum_j Q_j|d_j|^2}
+ \le J\frac{(\sum_j |d_j|)^2}{\sum_j Q_j|d_j|^2}
+ \le\sum_j\frac{J}{Q_j}\le 2a .
+\]
+In the numerator subtract $v_1$ from every $v_j$. For the last
+bound use $\log[(Q_j+J/2)/(Q_j-J/2)]\ge J/Q_j$.
+
+\newpage
+By \eqref{eq:angles} and $\Delta(z)=\cosh a$,
+\[
+ D_j=\cos\theta_j+p\sin\theta_j=|1-b_j z|^{-1},
+ \qquad \prod_jD_j=1,\qquad \log D_j\le p\theta_j .
+\]
+Thus $b_1-1\le\prod_{j\ge2}D_j\le e^{2P}$. If $b_2\ge2$,
+the first two angles are each at least $\pi-2/p$. It follows
+that $(b_2-1)^2\le\prod_{j\ge3}D_j\le e^4$. Hence every
+$b_j$ except possibly $b_1$ is bounded by $1+e^2$. There are
+at most eight angles above $\pi/4$, and for the rest
+$b_j\le p\tan\theta_j\le2p\theta_j$. This proves \eqref{bk:rough}.
+
+\subsection*{The phase carried by the other roots}
+In all lower estimates it suffices to treat rings with
+\begin{equation}\label{bk:near}
+ \sigma\le C P^2 e^{-P}
+\end{equation}
+for any fixed $C$. All implicit constants below may depend on $C$.
+By \eqref{bk:rough} and the formula for $\sigma$ this requires
+$b_1\ge c_0 e^P/P^4$ for some $c_0>0$. In particular
+$\theta_1=\pi-\arctan(1/p)+O(1/b_1)$. Define the phase loss
+\[
+ l(b)=-p\arg(1-bz)+\log|1-bz|,\qquad
+ \Lambda=\sum_{j\ge2}l(b_j).
+\]
+A differentiation and the product condition give
+\begin{align}
+ l'(b)&=\frac{(1+p^{-2})b}{|1-bz|^2},\notag\\
+ 0\le\Lambda&=P+1-\log b_1+O(P^{-2})=O(\log P).\label{bk:loss}
+\end{align}
+Here $p\arctan(1/p)=1+O(P^{-2})$ and $\log|z|=O(P^{-2})$.
+Thus $b_j<1$ for $j\ge2$ when $P$ is large, since
+$l(1)=P/2-\log p$. On $0\le b\le1$ the denominator in
+$l'(b)$ is at most one. Also
+$-\log|1-bz|\le b+l(b)$, by differentiating both sides.
+Consequently
+\begin{equation}\label{bk:other}
+ \sum_{j\ge2} b_j^2\le2\Lambda,\qquad
+ \sum_{j\ge2} b_j\ge P+1-2\Lambda+O(P^{-2}).
+\end{equation}
+In the second bound we used $\sum_{j\ge2}\log D_j=\log|1-b_1z|$.
+
+\newpage
+\subsection*{Curvature of a function of the discriminant}
+For $s>0$ put
+\[
+ f(s)=\arcosh\Delta(-s),\qquad
+ S_n(s)=\sum_j\left(\frac{b_j}{1+s b_j}\right)^n,\qquad
+ \lambda(s)=\frac{\coth(f(s)/N)}N .
+\]
+The conformal map of Section~\ref{sec:data} gives a Pick function
+\[
+ h(v)=-\cos\!\left(\frac{\pi k(v)}N\right).
+\]
+Indeed $0<\RE k<N$ and $\IM k>0$ give $\IM h>0$ on $\HH$.
+It is real analytic across the negative axis and
+$h(-s)=-\cosh(f(s)/N)$. In particular $h''(-s)\ge0$.
+More precisely
+\begin{equation}\label{bk:pick}
+ h''(-s)=\frac2\pi\int_0^\infty
+                \frac{\IM h(x+\ii0)}{(x+s)^3}\,\dd x .
+\end{equation}
+To see this, use the Chebyshev polynomial $T_N$ defined by
+$T_N(\cos t)=\cos(Nt)$. The algebraic equation
+$T_N(-h)=\Delta$ implies at most linear growth. Reflection
+extends $h$ across the real axis outside the spectral interval.
+Apply the Cauchy formula for the second
+derivative around the cut. The boundary values are bounded on
+each compact set, and the jump is twice the imaginary part
+times $\ii$.
+
+Since $f'=\coth(f) S_1$ and
+$f''=-\coth(f)[S_2+S_1^2/\sinh^2 f]$, differentiation yields
+\begin{equation}\label{bk:moment}
+ S_2=\left(\lambda\coth f-\frac{1}{\sinh^2 f}\right)S_1^2
+             +\frac{N h''(-s)}{\sinh(f/N)\coth f}.
+\end{equation}
+For the next estimates take $s=1$. This evaluation
+keeps the contribution of $b_1$ to $S_n$ bounded. We have
+\[
+ f=a+O(P),\qquad f\ge P/2,\qquad
+ S_1\ge P-O(\log P),\qquad S_2\le1+2\Lambda .
+\]
+The first two estimates follow by taking the logarithm of
+$\Delta(-1)$. For the third use $b/(1+b)\ge b-b^2$
+in \eqref{bk:other}.
+
+\newpage
+As $\lambda\ge\max\{1/N,1/f\}$, dropping the last term of
+\eqref{bk:moment} now gives
+\begin{equation}\label{bk:compact}
+ a\asymp P^2,\qquad N\gtrsim P^2,\qquad
+ \Lambda=O(1),\qquad S_1\ge P-O(1).
+\end{equation}
+Here are the details. From \eqref{bk:near} and
+$\sum b_j=b_1+O(P)$ we have
+\[
+ \Lambda\le \log\frac{C_1P^2}{a\tanh a},\qquad
+ 1+2\Lambda\ge c_1\frac{P^2}{a+C_2P}
+\]
+for positive constants. The first inequality gives $a=O(P^2)$.
+For $a\le P$ the logarithmic bound on $\Lambda$ contradicts
+the second inequality. For $a>P$ the right side of the second
+is at least a constant times $P^2/a$, whereas the first is
+at most $\log(C_3P^2/a)$. Hence $P^2/a$ is bounded.
+This bounds $\Lambda$, and the $1/N$ bound and
+\eqref{bk:other} give the remaining assertions.
+
+\subsection*{Removing the largest reciprocal root}
+For leading equivalents alone one can stop using the boundary
+integral here. Take $s=\sqrt P$ instead of $1$ in
+\eqref{bk:moment}. Now $S_1(s)\ge P-O(\sqrt P)$ by
+\eqref{bk:other}, $f(s)=a+O(P^{3/2})$, and
+$S_2(s)\le2\Lambda+1/P$. Dropping the last term therefore
+gives $\Lambda\ge R-O(P^{-1/2})$. To obtain the sharper error
+in \eqref{bk:rate}, we return to $s=1$ and use that term to
+recover the contribution of $b_1$. More precisely
+\begin{equation}\label{bk:recover}
+ \frac{N h''(-1)}{\sinh(f/N)\coth f}\ge 1-O(P^{-1}).
+\end{equation}
+To see this let $x_j=1/b_j$. Between $x_1$ and $x_N$ define
+$u(x)=\arcosh\max\{1,|\Delta(x)|\}$. On a gap
+$\RE k=j$ with $1\le j<N$, so
+\[
+ \IM h(x+\ii0)\ge\sin(\pi/N)\sinh(u(x)/N).
+\]
+This holds on the bands too since both sides then vanish.
+Use the tangent to $\sinh$ at $f/N$. Since
+$u(x)\ge\log|\Delta(x)|$ and $f\le\log(2\Delta(-1))$,
+\[
+ \frac{\sinh(u(x)/N)}{\sinh(f/N)}
+ \ge1-\lambda\left[\log2+\sum_j
+        \log_+\frac{1+b_j}{|1-b_j x|}\right],
+ \qquad \log_+ t=\max(0,\log t).
+\]
+
+\newpage
+Under the probability measure $2\,\dd x/(1+x)^3$, each logarithm
+has integral bounded by a constant times $r_j=b_j/(1+b_j)$.
+Indeed, substituting $y=1/(1+x)$ gives
+\[
+ 2\int_0^1 y\log_+\frac{y}{|y-r_j|}\,\dd y=O(r_j).
+\]
+On $y\ge2r_j$ the logarithm is at most $2r_j/y$.
+For $y<2r_j$ set $y=r_j t$ and use integrability of the
+logarithmic singularity at $t=1$. The sum of all bounds is
+$O(P)$ by \eqref{bk:rough}. Also $x_1=O(P^4e^{-P})$ and
+$x_N\ge(N-1)/\sum_{j\ge2} b_j\gtrsim P$ by
+\eqref{bk:compact}, so the probability outside $[x_1,x_N]$
+is $O(P^{-2})$. Using $\lambda=O(P^{-2})$,
+$N\sin(\pi/N)/\pi=1+O(N^{-2})$ and $\coth f=1+O(e^{-P})$
+in \eqref{bk:pick} proves \eqref{bk:recover}.
+
+Finally,
+\[
+ \lambda=\frac{\coth(a/N)}N+O(P^{-3})
+\]
+uniformly, since the derivative of $\coth(t/N)/N$ has
+magnitude at most $t^{-2}$ and $f=a+O(P)$.
+Equations \eqref{bk:moment} and \eqref{bk:recover} imply
+\[
+ 2\Lambda\ge\sum_{j\ge2} b_j^2
+    \ge S_2-1\ge P^2\frac{\coth(a/N)}{N}-O(P^{-1}).
+\]
+Thus $\Lambda\ge R-O(P^{-1})$. Substituting back into
+\eqref{bk:loss} and the formula for $\sigma$ gives
+\begin{equation}\label{bk:lb}
+ \frac{\sigma}{P^2e^{-P}}\ge
+          \alpha\exp\big(R-1-O(P^{-1})\big).
+\end{equation}
+This holds for every sequence satisfying \eqref{bk:near}.
+In particular \eqref{bk:compact} already proves the divergence
+statement of Theorem~\ref{bk:transition} when $K\to\infty$.
+\newpage
+\section{A ring with one slow site}\label{bk:upper}
+Take $0<K\le K_0$ and let $\alpha$ range over a fixed compact
+subinterval of $(0,\infty)$. Put $X=a/N$. Start from a
+homogeneous ring with rates
+\[
+ u-w=N/T,\qquad u/w=e^{2X}.
+\]
+Here $T>0$ is the inverse stationary current of this reference
+ring. Divide both rates \emph{leaving} site zero by $1+N\eta$,
+where $\eta>0$. This operation preserves the affinity $2a$.
+The stationary masses are proportional to $1+N\eta$ at zero
+and to one elsewhere, giving
+\[
+ J=\frac{1}{T(1+\eta)} .
+\]
+We will choose $T=P+O(1)$ and $\eta$ of order $e^P/P$.
+
+\paragraph{The discriminant after slowing one site.}
+For the homogeneous ring write $D(v)$ for the discriminant.
+The modified ring has discriminant
+\begin{equation}\label{bk:slow}
+ \Delta_\eta(v)=D(v)+\eta v D'(v),\qquad
+ D(v)=T_N\!\left(\cosh X-\frac{Tv}{N}\sinh X\right).
+\end{equation}
+The second identity follows by the Fourier modes of the homogeneous
+ring, or the usual three-term recurrence. For the first identity
+multiply the slow row in the determinant \eqref{eq:disc} by
+$1+N\eta$. The product factor $\sqrt{UV}$ returns to its
+homogeneous value and the change inside the determinant is
+$-N\eta v$ on one diagonal entry. The diagonal cofactors are
+equal by translation symmetry with the tilt spread uniformly
+around the cycle. Their sum is minus the derivative of the
+determinant in $v$. This proves \eqref{bk:slow}.
+
+For complex $y$ near zero set
+\[
+ F(y)=N\arcosh\!\left(\cosh X-\frac{y}{N}\sinh X\right),
+ \qquad B(y)=a-F(y),\qquad F(0)=a .
+\]
+To put a root at $z=1+\ii/p$ we need, with $y=Tz$,
+\begin{equation}\label{bk:eta}
+ \eta=\frac{\cosh a-D(z)}{zD'(z)}
+ =-\frac{e^{B(y)}}{yB'(y)}
+ \frac{(1-e^{-B(y)})(1-e^{-2a+B(y)})}{1-e^{-2a+2B(y)}} .
+\end{equation}
+We next show that $T$ can be tuned to make this expression
+real and positive.
+
+\newpage
+\subsection*{Tuning the frequency and checking the branch}
+Set $\lambda_0=\coth(X)/N=2R/P^2=O(P^{-2})$. Uniformly on
+$|y|\le2P$,
+\[
+ B'(y)=\left(1-2\lambda_0 y+y^2/N^2\right)^{-1/2}
+       =1+\lambda_0 y+O(P^{-2}).
+\]
+The square root has value one at the origin. The formula gives
+the required continuation of $B$ throughout the disk, including
+when $X$ tends to zero.
+Write $T=P+t$, where $t$ stays bounded. Integration first on the
+real axis, then vertically a bounded distance to $y=Tz$, yields
+\begin{align*}
+ \RE B(y)&=P+t+R+O(P^{-1}),\\
+ \IM B(y)&=\pi+\frac{\pi(t+2R)}P+O(P^{-2}).
+\end{align*}
+Since $\arg y=\pi/P+O(P^{-3})$, $\arg B'=O(P^{-2})$ and the
+last fraction in \eqref{bk:eta} differs from one by $O(e^{-P})$,
+the argument of its full right side near zero is
+\[
+ \arg\eta=\frac{\pi(t+2R-1)}P+O(P^{-2}).
+\]
+It changes sign between $t=-2R$ and $t=2-2R$. Continuity gives
+a positive real $\eta$, necessarily at $t=1-2R+O(P^{-1})$.
+The modulus in \eqref{bk:eta} then gives
+\begin{equation}\label{bk:ub}
+ T(1+\eta)=e^{P+1-R}\big(1+O(P^{-1})\big),\qquad
+ \frac{\sigma}{P^2 e^{-P}}=\Psi_K(\alpha)+O(P^{-1}).
+\end{equation}
+
+It remains to check that the pair is leading. The positive zeros
+of $D$ are simple. At them $\Delta_\eta$ has alternating signs,
+beginning negative, so its first zero precedes the first zero
+of $D$ and the others interlace. Thus for the modified ring
+\[
+ \sum_{j\ge2}b_j\le T\tanh a,\qquad
+ b_2\le \frac{T\sinh X}{N(\cosh X-1)}
+       =\frac{T}{N}\coth(X/2)=O(P^{-1}) .
+\]
+The bounds are the sum of reciprocal zeros of $D$ and an upper
+bound on the largest one. Hence
+$\sum_{j\ge2}\theta_j\le T/[p(1-b_2)]=\pi+O(P^{-1})$.
+The full sum is a positive multiple of $2\pi$ and is below
+$4\pi$ because $\theta_1<\pi$. This proves \eqref{eq:angles}.
+
+\newpage
+\subsection*{Optimizing the affinity}
+At fixed $\alpha$ the construction and \eqref{bk:lb} prove the
+claim of Theorem~\ref{bk:transition}. Indeed the upper estimate
+is bounded uniformly after dividing by $P^2e^{-P}$, so one may
+restrict the lower estimate to \eqref{bk:near}.
+For free $\alpha$ the stationary condition is
+\begin{equation}\label{bk:X}
+ \frac{\sinh^2 X}{X}=K,\qquad \alpha_K=X/K .
+\end{equation}
+The left side increases strictly from zero to infinity. The
+objective tends to infinity at each end, so this gives the unique
+minimum. As $K\downarrow0$, $\alpha_K\to1$. Thus these
+minimizers stay in a compact subinterval for $K\le K_0$.
+Conversely \eqref{bk:compact} puts all competing rings satisfying
+\eqref{bk:near} in such a subinterval. This proves
+\eqref{bk:rate} and completes Theorem~\ref{bk:transition}.
+
+For fixed $\alpha$, $R$ increases strictly in $K$, and
+$R\ge1/\alpha$. Thus $\Phi$ increases strictly from one, with
+\begin{equation}\label{bk:smallK}
+ \alpha_K=1-K^2/3+O(K^4),\qquad
+ \Phi(K)=1+K^2/3+O(K^4)
+\end{equation}
+by \eqref{bk:X}. It follows from \eqref{bk:compact} and
+\eqref{bk:lb} that $D_\infty(p)/(P^2e^{-P})\ge1-O(P^{-1})$.
+For the reverse bound take, for example,
+$N=\lceil P^{5/2}\rceil$ and $2a=P^2$. A sequence of allowed
+sizes permits ratio tending to one exactly when $N/p^2\to\infty$.
+Every such optimal sequence of rings has $\alpha\to1$ by
+\eqref{bk:lb} and the unique minimum of
+$\alpha\exp(1/\alpha-1)$. This proves Theorem~\ref{th:slow}.
+
+\paragraph{The number of states for a prescribed tolerance.}
+Suppose $\delta=\delta(p)\to0$ with $p\delta\to\infty$. The least
+number of states allowing $\sigma\le(1+\delta)P^2e^{-P}$ satisfies
+\[
+ N_{\min}\sim\frac{P^2}{2\sqrt{3\delta}} .
+\]
+Indeed $K\to0$ is necessary. Now \eqref{bk:rate} and
+\eqref{bk:smallK} imply $K^2\le(3+o(1))\delta$.
+For sufficiency increase the displayed size by any fixed positive
+fraction and round up. The same conclusion holds for tolerance
+relative to $D_\infty(p)$ since its relative error is
+$O(P^{-1})$.
+
+\paragraph{Numerical illustration.}
+The columns compare the constructed cost in \eqref{bk:ub} to
+the leading prediction for $N=\lceil P^2/2\rceil$ and
+$N=\lceil P^{5/2}\rceil$. The file \texttt{bottleneck.py}
+checks \eqref{bk:slow} on explicit matrices, solves
+\eqref{bk:eta} and checks the spectral residual by a matrix power.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$p$ & $N$ & $\sigma/(P^2e^{-P})$ & $\Phi(K)$\\
+\midrule
+16&1\,264&1.383805&1.326382\\
+16&17\,914&1.049907&1.001657\\
+64&20\,213&1.338510&1.326739\\
+64&573\,225&1.010869&1.000414\\
+256&323\,408&1.329526&1.326739\\
+256&18\,343\,179&1.002622&1.000104\\
+\bottomrule
+\end{tabular}
+\end{center}
+
